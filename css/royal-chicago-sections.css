@@ -1,0 +1,361 @@
+/* ==========================================================================
+   Royal Roofing Chicago: section components (homepage, reused on inner pages)
+   A mix of the Astoria rhythm (roomy, 16-17px text, tight section padding)
+   and the Downtown Brooklyn pieces Nitesh liked (background-photo hero,
+   contact layout), in navy / red / gold.
+   Order on the homepage (never two dark sections touching):
+     hero (photo + navy) · trust (white) · services (soft) · about (white) ·
+     24/7 banner (navy) · roofing systems (white) · work we do (soft) ·
+     how we work (navy) · building types (white) · Chicago weather (soft) ·
+     reviews (white) · areas (soft) · FAQ (white) · blog (soft) ·
+     contact (white) · footer (gold CTA band + deep navy)
+
+     1. Trust band
+     2. Services: roofline cards + "Also" row
+     3. About
+     4. 24/7 banner (solid navy)
+     5. Roofing systems
+     6. Roofing work we do
+     7. How we work (solid navy)
+     8. Building types
+     9. Chicago weather (keyword section)
+    10. Reviews + Trustindex
+    11. Areas
+    12. FAQ
+    13. Blog
+    14. Contact
+   ========================================================================== */
+
+/* 1. Trust band: white strip under the hero's gold edge --------------------- */
+.rc-trust { border-bottom: 1px solid var(--rc-line); background: #fff; }
+.rc-trust__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rc-trust__list li { display: flex; align-items: center; gap: .9rem; padding: 1.2rem 1.25rem; }
+.rc-trust__list li:first-child { padding-left: 0; }
+.rc-trust__list li + li { border-left: 1px solid var(--rc-line); }
+.rc-trust__list strong { display: block; font-size: 1.0625rem; line-height: 1.3; }
+.rc-trust__list span:not(.rc-badge) { display: block; font-size: .9688rem; line-height: 1.4; }
+@media (max-width: 74.99rem) {
+  .rc-trust__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rc-trust__list li:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .rc-trust__list li:nth-child(n+3) { border-top: 1px solid var(--rc-line); }
+}
+@media (max-width: 30rem) {
+  .rc-trust__list li { flex-direction: column; align-items: flex-start; gap: .5rem; padding: .95rem .5rem .95rem .9rem; }
+  .rc-trust__list strong { font-size: 1rem; }
+  .rc-trust__list span:not(.rc-badge) { display: none; }
+}
+
+/* 2. Services: "roofline" cards -------------------------------------------------
+   The photo's bottom edge is cut at a roof pitch (rising to the right) and
+   trimmed with a gold strip like metal flashing; a navy badge with a gold
+   icon sits on the slope at the right. Then the name link, about two lines
+   of text, two one-line checks, and the red Free Estimate button. Only the
+   name and the button are links. 3 across, 2 on tablets, a swipe row on
+   phones. All cards in a row are the same height. */
+.rc-svc__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.rc-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--rc-line); border-radius: var(--rc-radius); background: #fff; box-shadow: 0 1px 2px rgba(1, 31, 78, .05), 0 20px 36px -30px rgba(1, 31, 78, .6); }
+.rc-card__top { position: relative; flex: none; }
+.rc-card__media { position: relative; aspect-ratio: 16 / 10; background: var(--rc-gold); clip-path: polygon(0 0, 100% 0, 100% 78%, 0 100%); }
+.rc-card__media img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; clip-path: polygon(0 0, 100% 0, 100% calc(78% - 6px), 0 calc(100% - 6px)); }
+.rc-card__badge { position: absolute; right: 1.3rem; top: calc(81% - 1.625rem); box-shadow: 0 0 0 5px #fff; }
+.rc-card__body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: .85rem 1.4rem 1.4rem; }
+.rc-card__name { font-family: var(--rc-display); font-size: 1.45rem; font-stretch: 92%; font-weight: 800; line-height: 1.2; letter-spacing: -.005em; }
+.rc-card__body > p { margin-top: .4rem; font-size: 1rem; line-height: 1.55; }
+.rc-card .rc-ticks { margin-block: .85rem 1.2rem; font-size: .9844rem; }
+.rc-card .rc-ticks li { white-space: nowrap; }
+.rc-card .rc-btn { margin-top: auto; }
+
+.rc-swipe--svc { margin-top: .75rem; }
+.rc-also { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-top: 1.5rem; padding: .85rem .9rem .85rem 1.25rem; border: 1px solid var(--rc-line); border-left: 4px solid var(--rc-gold); border-radius: var(--rc-radius); background: #fff; }
+.rc-also__label { color: var(--rc-navy); font-family: var(--rc-display); font-size: 1.1875rem; font-stretch: 92%; font-weight: 800; }
+.rc-also__list { display: flex; flex-wrap: wrap; gap: .5rem; }
+.rc-also__list a { display: inline-flex; align-items: center; gap: .45rem; padding: .45rem .95rem .45rem .75rem; border: 1px solid var(--rc-line); border-radius: 999px; background: var(--rc-soft); font-size: 1rem; font-weight: 600; transition: border-color .18s, color .18s, background-color .18s; }
+.rc-also__list svg { flex: none; width: 1.05rem; height: 1.05rem; color: var(--rc-navy); }
+.rc-also__list a:hover { border-color: var(--rc-navy); background: #fff; color: var(--rc-red-dark); }
+.rc-also__btn { margin-left: auto; }
+
+@media (max-width: 74.99rem) {
+  .rc-svc__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+}
+@media (max-width: 47.99rem) {
+  .rc-svc__grid { display: flex; gap: .9rem; overflow-x: auto; margin-inline: calc(var(--rc-gutter) * -1); padding: 0 var(--rc-gutter) .35rem; scroll-snap-type: x mandatory; scroll-padding-inline: var(--rc-gutter); scrollbar-width: none; }
+  .rc-svc__grid::-webkit-scrollbar { display: none; }
+  .rc-card { flex: 0 0 84%; scroll-snap-align: start; }
+  .rc-card__badge { right: 1rem; width: 2.85rem; height: 2.85rem; top: calc(81% - 1.425rem); box-shadow: 0 0 0 4px #fff; }
+  .rc-card__badge svg { width: 1.3rem; height: 1.3rem; }
+  .rc-card__body { padding: .75rem 1rem 1.1rem; }
+  .rc-card .rc-ticks li { gap: .5rem; }
+  .rc-card .rc-ticks svg { width: 1.2rem; height: 1.2rem; }
+  .rc-card__name { font-size: 1.3rem; }
+  .rc-card .rc-ticks { margin-block: .7rem 1rem; }
+  .rc-swipe--svc { display: flex; }
+  .rc-also { padding: 1rem; border-left-width: 1px; border-top: 4px solid var(--rc-gold); }
+  .rc-also__label { flex-basis: 100%; }
+  .rc-also__btn { width: 100%; margin-left: 0; }
+}
+@media (max-width: 23.5rem) { .rc-card .rc-ticks { font-size: .9375rem; } }
+
+/* 3. About: photo with the navy office card, copy, four points ---------------- */
+.rc-about__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: clamp(2rem, 4.5vw, 4.5rem); }
+.rc-about__media { position: relative; padding: 0 0 2.5rem; }
+.rc-about__media img { width: 100%; aspect-ratio: 4 / 3.1; border-radius: var(--rc-radius); object-fit: cover; object-position: 40% 60%; }
+.rc-about__office { position: absolute; right: 1.25rem; bottom: 0; display: flex; align-items: center; gap: 1rem; max-width: 24rem; padding: 1.1rem 1.4rem 1.1rem 1.15rem; border-top: 4px solid var(--rc-gold); border-radius: var(--rc-radius); background: var(--rc-navy); color: #fff; box-shadow: var(--rc-shadow); }
+.rc-about__office p { font-size: 1rem; line-height: 1.45; }
+.rc-about__office-title { color: #fff; font-family: var(--rc-display); font-size: 1.1875rem; font-stretch: 92%; font-weight: 800; }
+.rc-about__office .rc-about__office-hours { margin-top: .3rem; color: rgba(255, 255, 255, .88); font-size: .9688rem; }
+.rc-about__body > p:not(.rc-eyebrow):not(.rc-lede) { margin-top: .8rem; }
+.rc-about__points { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem 1.5rem; margin-top: 1.35rem; font-weight: 600; }
+.rc-about__points li { display: flex; align-items: center; gap: .6rem; }
+.rc-about__points svg { flex: none; width: 1.4rem; height: 1.4rem; padding: .24rem; border-radius: 50%; background: var(--rc-navy); color: var(--rc-gold); stroke-width: 3.2; }
+.rc-about__more { margin-top: 1.25rem; }
+.rc-about__actions { margin-top: 1.25rem; }
+@media (max-width: 63.99rem) { .rc-about__grid { grid-template-columns: minmax(0, 1fr); } .rc-about__media { max-width: 42rem; } }
+@media (max-width: 35rem) {
+  .rc-about__media { padding: 0; }
+  .rc-about__office { position: relative; right: auto; max-width: none; margin: -1.75rem .75rem 0; padding: 1rem 1.1rem; }
+  .rc-about__office .rc-badge { display: none; }
+  .rc-about__points { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 4. 24/7 banner: solid navy, gold icon, white + red buttons ------------------- */
+.rc-banner { background: var(--rc-navy); color: #fff; }
+.rc-banner__inner { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1.5rem 2.5rem; padding-block: clamp(2.25rem, 1.75rem + 2vw, 3.5rem); }
+.rc-banner__icon { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; border-radius: 50%; background: var(--rc-gold); color: var(--rc-navy); box-shadow: 0 0 0 8px rgba(255, 192, 46, .2); }
+.rc-banner__icon svg { width: 2.1rem; height: 2.1rem; }
+.rc-banner__title { max-width: 44rem; font-family: var(--rc-display); font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.6rem); font-stretch: 92%; font-weight: 800; line-height: 1.08; letter-spacing: -.01em; text-wrap: balance; }
+.rc-banner__text { max-width: 40rem; margin-top: .55rem; color: rgba(255, 255, 255, .93); font-size: 1.0938rem; }
+@media (max-width: 74.99rem) {
+  .rc-banner__inner { grid-template-columns: auto minmax(0, 1fr); }
+  .rc-banner__inner > .rc-pair { grid-column: 2; }
+}
+@media (max-width: 47.99rem) {
+  .rc-banner__inner { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+  .rc-banner__inner > .rc-pair { grid-column: auto; }
+  .rc-banner__icon { width: 3.5rem; height: 3.5rem; }
+  .rc-banner__icon svg { width: 1.65rem; height: 1.65rem; }
+}
+
+/* 5. Roofing systems: photo left, spec list right ------------------------------ */
+.rc-systems__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: clamp(1.75rem, 4.5vw, 4rem); }
+.rc-systems__photo { position: relative; overflow: hidden; aspect-ratio: 4 / 3.5; border-radius: var(--rc-radius); background: var(--rc-navy); }
+.rc-systems__photo img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 55% 50%; }
+.rc-systems__photo figcaption { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; padding: .85rem 1.1rem; border-left: 4px solid var(--rc-gold); border-radius: var(--rc-radius-sm); background: rgba(255, 255, 255, .96); font-size: 1rem; line-height: 1.45; }
+.rc-systems__list { margin-block: 1.25rem 1.5rem; border-top: 1px solid var(--rc-line); }
+.rc-systems__list li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); align-items: start; gap: .35rem 1.25rem; padding: 1rem 0; border-bottom: 1px solid var(--rc-line); }
+.rc-systems__type { justify-self: start; margin-top: .2rem; padding: .2rem .6rem; border-radius: 999px; background: var(--rc-navy-tint); color: var(--rc-navy); font-size: .875rem; font-weight: 700; white-space: nowrap; }
+.rc-systems__type--pitched { background: var(--rc-gold); color: var(--rc-navy-deep); }
+.rc-systems__list h3 { font-family: var(--rc-display); font-size: 1.3rem; font-stretch: 92%; font-weight: 800; line-height: 1.25; }
+.rc-systems__list p { margin-top: .2rem; font-size: 1rem; line-height: 1.55; }
+@media (max-width: 63.99rem) {
+  .rc-systems__grid { grid-template-columns: minmax(0, 1fr); }
+  .rc-systems__photo { aspect-ratio: 16 / 9; order: 2; }
+}
+@media (max-width: 35rem) {
+  .rc-systems__list li { grid-template-columns: minmax(0, 1fr); }
+  .rc-systems__photo { aspect-ratio: 4 / 3.2; }
+}
+
+/* 6. Roofing work we do: photo, then a plain caption (no box) ------------------
+   Job types, not named projects: the photos are stock. */
+.rc-work__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+.rc-job { display: flex; flex-direction: column; min-width: 0; }
+.rc-job__media { overflow: hidden; border-radius: var(--rc-radius); background: var(--rc-navy); }
+.rc-job__media img { width: 100%; aspect-ratio: 4 / 3.15; object-fit: cover; }
+.rc-job__tag { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1rem; color: var(--rc-navy); font-size: .9375rem; font-weight: 700; }
+.rc-job__tag::before { content: ""; width: 1.5rem; height: 3px; border-radius: 2px; background: var(--rc-gold); }
+.rc-job__title { margin-top: .3rem; font-family: var(--rc-display); font-size: 1.35rem; font-stretch: 92%; font-weight: 800; line-height: 1.2; }
+.rc-job__text { margin-top: .35rem; font-size: 1rem; line-height: 1.55; }
+@media (max-width: 63.99rem) { .rc-work__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1.25rem; } }
+@media (max-width: 47.99rem) {
+  .rc-work__grid { display: flex; gap: 1rem; overflow-x: auto; margin-inline: calc(var(--rc-gutter) * -1); padding: 0 var(--rc-gutter) .35rem; scroll-snap-type: x mandatory; scroll-padding-inline: var(--rc-gutter); scrollbar-width: none; }
+  .rc-work__grid::-webkit-scrollbar { display: none; }
+  .rc-job { flex: 0 0 76%; scroll-snap-align: start; }
+  .rc-job__title { font-size: 1.25rem; }
+  .rc-swipe--work { display: flex; }
+}
+
+/* 7. How we work: solid navy, four steps on a gold dashed line ----------------- */
+.rc-steps { background: var(--rc-navy); color: #fff; }
+.rc-steps__text { color: rgba(255, 255, 255, .92); }
+.rc-steps__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 2rem; }
+.rc-steps__list li { position: relative; }
+.rc-steps__list li:not(:last-child)::after { content: ""; position: absolute; top: 1.6rem; left: 4.25rem; right: -1.25rem; border-top: 2px dashed rgba(255, 192, 46, .6); }
+.rc-steps__n { display: grid; place-items: center; width: 3.2rem; height: 3.2rem; border-radius: 50%; background: var(--rc-gold); color: var(--rc-navy-deep); font-family: var(--rc-display); font-size: 1.4rem; font-weight: 800; }
+.rc-steps__list h3 { margin-top: 1rem; font-family: var(--rc-display); font-size: 1.35rem; font-stretch: 92%; font-weight: 800; line-height: 1.2; }
+.rc-steps__list p { margin-top: .4rem; color: rgba(255, 255, 255, .92); font-size: 1rem; line-height: 1.55; }
+@media (max-width: 63.99rem) {
+  .rc-steps__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 2rem; }
+  .rc-steps__list li::after { display: none; }
+}
+@media (max-width: 35rem) {
+  .rc-steps__list { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .rc-steps__list li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 1rem; }
+  .rc-steps__n { grid-row: span 2; width: 2.85rem; height: 2.85rem; font-size: 1.25rem; }
+  .rc-steps__list h3 { margin-top: .2rem; font-size: 1.25rem; }
+}
+
+/* 8. Building types: white cards, the usual roof in a tinted footer -------------- */
+.rc-types__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+.rc-type { display: flex; flex-direction: column; align-items: flex-start; padding: 1.4rem 1.35rem 1.25rem; border: 1px solid var(--rc-line); border-radius: var(--rc-radius); background: #fff; }
+.rc-type h3 { margin-top: 1rem; font-family: var(--rc-display); font-size: 1.3rem; font-stretch: 92%; font-weight: 800; line-height: 1.2; }
+.rc-type > p { margin-top: .4rem; font-size: 1rem; line-height: 1.55; }
+.rc-type .rc-type__roof { align-self: stretch; margin-top: auto; padding: .65rem .85rem; border-radius: var(--rc-radius-sm); background: var(--rc-soft); font-size: .9688rem; line-height: 1.4; }
+.rc-type > p:nth-last-child(2) { margin-bottom: 1rem; }
+.rc-type__roof b { display: block; color: var(--rc-navy); font-size: .875rem; }
+@media (max-width: 63.99rem) { .rc-types__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 35rem) {
+  .rc-types__grid { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+  .rc-type { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 1rem; padding: 1.1rem; }
+  .rc-type .rc-badge { grid-row: span 2; width: 2.85rem; height: 2.85rem; }
+  .rc-type h3 { margin-top: 0; font-size: 1.2rem; }
+  .rc-type .rc-type__roof { grid-column: 1 / -1; margin-top: .85rem; }
+  .rc-type > p:nth-last-child(2) { margin-bottom: 0; }
+}
+
+/* 9. Chicago weather: intro left, four weather threats right (compact) ----------- */
+.rc-weather__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: 1.75rem clamp(2rem, 4.5vw, 4rem); }
+.rc-weather__intro > p:not(.rc-eyebrow) { margin-top: .8rem; }
+.rc-weather__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.rc-weather__list li { display: flex; align-items: flex-start; gap: 1rem; padding: 1.25rem; border: 1px solid var(--rc-line); border-radius: var(--rc-radius); background: #fff; }
+.rc-weather__icon { display: grid; place-items: center; flex: none; width: 3rem; height: 3rem; border-radius: 50%; background: var(--rc-navy); color: var(--rc-gold); }
+.rc-weather__icon svg { width: 1.4rem; height: 1.4rem; }
+.rc-weather__list h3 { font-family: var(--rc-display); font-size: 1.3rem; font-stretch: 92%; font-weight: 800; line-height: 1.2; }
+.rc-weather__list p { margin-top: .35rem; font-size: 1rem; line-height: 1.55; }
+@media (max-width: 63.99rem) { .rc-weather__grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 40rem) {
+  .rc-weather__list { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+  .rc-weather__list li { padding: 1.1rem; }
+}
+
+/* 10. Reviews: heading + Google card, Trustindex widget full width below -------- */
+.rc-reviews__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 32rem); align-items: center; gap: 1.25rem 4rem; }
+.rc-gcard { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1rem 1.2rem; padding: 1.4rem 1.5rem; border: 1px solid var(--rc-line); border-top: 4px solid var(--rc-gold); border-radius: var(--rc-radius); background: var(--rc-soft); }
+.rc-gcard__logo { display: grid; place-items: center; width: 3.75rem; height: 3.75rem; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px var(--rc-line); }
+.rc-gcard__logo svg { width: 2.05rem; height: 2.05rem; }
+.rc-gcard__rating { font-family: var(--rc-display); font-size: 1.6rem; font-stretch: 92%; font-weight: 800; line-height: 1.2; }
+.rc-gcard__rating .rc-stars { font-family: var(--rc-font); font-size: 1.35rem; }
+.rc-gcard__text { margin-top: .2rem; font-size: 1rem; line-height: 1.5; }
+.rc-gcard .rc-btn { grid-column: 1 / -1; justify-self: start; }
+.rc-ti { min-width: 0; }
+.rc-reviews .rc-ti:has([class*="ti-widget"]) { margin-top: 1.5rem; }
+@media (max-width: 63.99rem) { .rc-reviews__top { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 30rem) {
+  .rc-gcard { padding: 1.15rem; }
+  .rc-gcard__rating { font-size: 1.4rem; }
+  .rc-gcard .rc-btn { justify-self: stretch; }
+}
+
+/* 11. Areas: copy left, neighborhood chips right ------------------------------- */
+.rc-areas__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 1.75rem clamp(2rem, 4.5vw, 4rem); }
+.rc-areas__copy > p:not(.rc-eyebrow) { margin-top: .8rem; }
+.rc-areas__copy .rc-btn { margin-top: 1.35rem; }
+.rc-areas__chips { display: flex; flex-wrap: wrap; gap: .65rem; }
+.rc-areas__chips .rc-chip { display: inline-flex; align-items: center; gap: .5rem; min-height: 3rem; padding: .55rem 1.1rem .55rem .9rem; border: 1px solid var(--rc-line); border-radius: 999px; background: #fff; font-size: 1rem; font-weight: 700; line-height: 1.25; transition: border-color .18s, color .18s; }
+.rc-areas__chips svg { flex: none; width: 1.15rem; height: 1.15rem; color: var(--rc-red-dark); }
+.rc-areas__chips small { margin-left: .35rem; color: rgba(255, 255, 255, .85); font-size: .875rem; font-weight: 500; }
+.rc-areas__home .rc-chip { border-color: var(--rc-navy); background: var(--rc-navy); color: #fff; }
+.rc-areas__home svg { color: var(--rc-gold); }
+.rc-areas__all .rc-chip { border-color: var(--rc-red); background: var(--rc-red); color: #fff; }
+.rc-areas__all svg { color: #fff; }
+@media (max-width: 63.99rem) { .rc-areas__grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 30rem) {
+  .rc-areas__chips { gap: .5rem; }
+  .rc-areas__chips .rc-chip { min-height: 2.75rem; padding: .45rem .85rem .45rem .7rem; font-size: .9688rem; }
+}
+
+/* 12. FAQ: intro left (not sticky), accordion right, one open at a time ---------- */
+.rc-faq__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: 1.5rem clamp(2rem, 4.5vw, 4rem); }
+.rc-faq__help { display: flex; align-items: center; gap: .95rem; margin-top: 1.35rem; padding: 1rem 1.15rem; border: 1px solid var(--rc-line); border-radius: var(--rc-radius); background: var(--rc-soft); }
+.rc-faq__help strong { display: block; }
+.rc-faq__help span:not(.rc-badge) { display: block; font-size: 1rem; }
+.rc-faq__actions { margin-top: 1rem; }
+.rc-faq__all { margin-top: 1rem; }
+.rc-faq__list { display: grid; gap: .65rem; }
+.rc-faq__list details { border: 1px solid var(--rc-line); border-radius: 12px; background: #fff; transition: border-color .18s; }
+.rc-faq__list details[open] { border-color: var(--rc-navy); box-shadow: inset 4px 0 0 var(--rc-gold); background: var(--rc-soft); }
+.rc-faq__list summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1rem 1rem 1.25rem; font-size: 1.0938rem; font-weight: 700; line-height: 1.4; list-style: none; cursor: pointer; transition: color .18s; }
+.rc-faq__list summary::-webkit-details-marker { display: none; }
+.rc-faq__list summary:hover { color: var(--rc-red-dark); }
+.rc-faq__icon { position: relative; flex: none; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--rc-navy); }
+.rc-faq__icon::before, .rc-faq__icon::after { content: ""; position: absolute; top: 50%; left: 50%; width: .8rem; height: 2px; border-radius: 2px; background: #fff; transform: translate(-50%, -50%); }
+.rc-faq__icon::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .2s; }
+.rc-faq__list details[open] .rc-faq__icon { background: var(--rc-gold); }
+.rc-faq__list details[open] .rc-faq__icon::before, .rc-faq__list details[open] .rc-faq__icon::after { background: var(--rc-navy-deep); }
+.rc-faq__list details[open] .rc-faq__icon::after { transform: translate(-50%, -50%) rotate(0deg); }
+.rc-faq__list details p { padding: 0 1.25rem 1.15rem; }
+.rc-faq__list details a { color: var(--rc-red-dark); font-weight: 700; transition: color .18s; }
+.rc-faq__list details a:hover { color: var(--rc-navy); }
+@media (max-width: 63.99rem) { .rc-faq__grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* 13. Blog: three live posts ----------------------------------------------------- */
+.rc-blog__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.rc-post { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--rc-line); border-radius: var(--rc-radius); background: #fff; }
+.rc-post__img img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.rc-post__body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 1.1rem 1.3rem 1.3rem; border-top: 4px solid var(--rc-gold); }
+.rc-post__meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .85rem; font-size: .9375rem; font-weight: 600; }
+.rc-post__topic { padding: .12rem .6rem; border-radius: 999px; background: var(--rc-navy-tint); color: var(--rc-navy); font-weight: 700; }
+.rc-post__date { display: inline-flex; align-items: center; gap: .35rem; white-space: nowrap; }
+.rc-post__date svg { width: 1rem; height: 1rem; color: var(--rc-navy); }
+.rc-post__title { margin-top: .6rem; font-family: var(--rc-display); font-size: 1.3rem; font-stretch: 92%; font-weight: 800; line-height: 1.25; }
+.rc-post__title a { transition: color .18s; }
+.rc-post__title a:hover { color: var(--rc-red-dark); }
+.rc-post__body > p:not(.rc-post__meta) { margin-top: .45rem; font-size: 1rem; line-height: 1.55; }
+.rc-post .rc-more { margin-top: auto; padding-top: 1rem; }
+@media (max-width: 63.99rem) {
+  .rc-blog__grid { display: flex; gap: 1rem; overflow-x: auto; margin-inline: calc(var(--rc-gutter) * -1); padding: 0 var(--rc-gutter) .35rem; scroll-snap-type: x mandatory; scroll-padding-inline: var(--rc-gutter); scrollbar-width: none; }
+  .rc-blog__grid::-webkit-scrollbar { display: none; }
+  .rc-post { flex: 0 0 min(80%, 23rem); scroll-snap-align: start; }
+  .rc-swipe--blog { display: flex; }
+}
+
+/* 14. Contact: navy panel (tiles + map) LEFT, form RIGHT on desktop -------------
+   Form first in the markup, so it comes first on phones; the form's heading
+   sits level with "Get in Touch" (top-aligned). */
+.rc-contact__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; gap: 1.5rem; }
+.rc-contact__info { display: flex; flex-direction: column; padding: clamp(1.25rem, 1rem + 1vw, 1.75rem); border-radius: var(--rc-radius); background: var(--rc-navy); color: #fff; }
+.rc-contact__title { font-family: var(--rc-display); font-size: clamp(1.75rem, 1.3rem + 1.3vw, 2.3rem); font-stretch: 92%; font-weight: 800; line-height: 1.08; letter-spacing: -.012em; }
+.rc-contact__lede { margin-top: .45rem; color: rgba(255, 255, 255, .92); }
+.rc-contact__tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin-top: .9rem; }
+.rc-contact__tiles li:last-child { grid-column: 1 / -1; }
+.rc-contact__tiles li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; gap: 0 .7rem; padding: .7rem .85rem; border: 1px solid rgba(255, 255, 255, .16); border-radius: var(--rc-radius-sm); background: var(--rc-navy-2); }
+.rc-contact__tiles svg { grid-row: span 2; width: 1.25rem; height: 1.25rem; margin-top: .15rem; color: var(--rc-gold); }
+.rc-contact__tiles strong { font-size: 1rem; }
+.rc-contact__tiles a, .rc-contact__tiles span { color: rgba(255, 255, 255, .94); font-size: 1rem; line-height: 1.45; }
+.rc-contact__tiles a { font-weight: 600; transition: color .18s; }
+.rc-contact__tiles a:hover { color: var(--rc-gold); }
+/* Tall enough (Sean: 380px+) for Google's place card on the map */
+.rc-contact__map { flex: 1; overflow: hidden; min-height: 14rem; margin-top: .9rem; border-radius: var(--rc-radius-sm); background: rgba(255, 255, 255, .08); }
+.rc-contact__map iframe { display: block; width: 100%; height: 100%; min-height: 14rem; border: 0; }
+.rc-quote--contact { display: flex; flex-direction: column; border: 1px solid var(--rc-line); box-shadow: none; }
+.rc-quote--contact .rc-quote__head { padding: .85rem clamp(1.25rem, 1rem + 1vw, 1.75rem) .8rem; }
+.rc-quote--contact .rc-quote__title { font-size: clamp(1.5rem, 1.25rem + .8vw, 1.85rem); }
+.rc-quote--contact .rc-quote__body { display: flex; flex: 1; flex-direction: column; padding: 1rem clamp(1.25rem, 1rem + 1vw, 1.75rem) 1.15rem; }
+.rc-quote--contact .rc-form { align-content: start; }
+.rc-quote--contact .rc-form, .rc-quote--contact .rc-form__row { gap: .8rem; }
+.rc-quote--contact .rc-field--grow { display: flex; flex-direction: column; }
+.rc-quote--contact .rc-field__input { min-height: 2.95rem; }
+.rc-quote--contact .rc-field__input--area { height: 6.5rem; }
+.rc-quote--contact .rc-btn--block { min-height: 3.2rem; }
+@media (min-width: 64rem) { .rc-contact__info { order: -1; } }
+@media (max-width: 63.99rem) { .rc-contact__grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 40rem) {
+  .rc-contact__tiles { grid-template-columns: minmax(0, 1fr); }
+  .rc-contact__tiles li { grid-template-columns: auto minmax(0, 1fr); gap: 0 .75rem; }
+  .rc-contact__tiles li:last-child { grid-column: auto; }
+  .rc-contact__tiles svg { grid-row: span 2; margin: .15rem 0 0; }
+}
+
+/* ==========================================================================
+   5b. 24/7 banner with a background photo (Dec 24, Nitesh): the photo sits
+   under a navy overlay and everything is centered. Reuse .rc-banner + an
+   <img class="rc-banner__img"> for any banner on the inner pages.
+   ========================================================================== */
+.rc-banner { position: relative; isolation: isolate; overflow: hidden; background: var(--rc-navy-deep); }
+.rc-banner__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: var(--rc-banner-pos, 50% 28%); }
+.rc-banner::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(1, 31, 78, .82) 0%, rgba(1, 44, 109, .72) 55%, rgba(1, 31, 78, .86) 100%); }
+.rc-banner::after { content: ""; position: absolute; inset: auto 0 0; height: 5px; background: var(--rc-gold); }
+.rc-banner .rc-banner__inner { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 1.1rem; text-align: center; padding-block: clamp(3rem, 2.25rem + 3vw, 5rem); }
+.rc-banner .rc-banner__inner > .rc-pair { grid-column: auto; justify-content: center; margin-top: .4rem; }
+.rc-banner .rc-banner__inner .rc-eyebrow { justify-content: center; }
+.rc-banner .rc-banner__title { max-width: 48rem; margin-inline: auto; text-shadow: 0 2px 18px rgba(0, 0, 0, .28); }
+.rc-banner .rc-banner__text { max-width: 42rem; margin-inline: auto; }

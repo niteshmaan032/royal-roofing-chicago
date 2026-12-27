@@ -1,0 +1,163 @@
+/* ==========================================================================
+   Royal Roofing Chicago: projects.html only
+   Loads after royal-chicago.css + royal-chicago-sections.css. Reuses the
+   shared page hero, trust band, banner, how-we-work band, building-type
+   cards, reviews, FAQ, and contact. Page-only parts use .rc-pj-:
+     1. Filter chips (with counts)
+     2. Project-type cards (photo, tag, linked title, two lines, "Typical on")
+     3. Numbered square-box pager
+     4. Shingle roof replacement, stage by stage
+     5. Flat roof feature
+     6. On every job (photo + six habits)
+     7. Small tweaks to shared parts on this page
+   No text-decoration anywhere: hover changes the color only.
+   ========================================================================== */
+
+/* 1. Filter chips ------------------------------------------------------------ */
+.rc-pj-filter { display: flex; flex-wrap: wrap; gap: .5rem .35rem; margin-bottom: 1.35rem; }
+.rc-pj-chip {
+  display: inline-flex; align-items: center; gap: .4rem; min-height: 2.85rem; padding: .45rem .45rem .45rem .8rem;
+  border: 1.5px solid var(--rc-line); border-radius: 999px; background: #fff; color: var(--rc-black);
+  font-size: .9688rem; font-weight: 700; line-height: 1.2; white-space: nowrap; cursor: pointer;
+  transition: background-color .18s, border-color .18s, color .18s;
+}
+.rc-pj-chip svg { flex: none; width: 1.1rem; height: 1.1rem; color: var(--rc-navy); transition: color .18s; }
+.rc-pj-chip__n { display: inline-grid; place-items: center; min-width: 1.7rem; height: 1.7rem; padding: 0 .45rem; border-radius: 999px; background: var(--rc-navy-tint); color: var(--rc-navy); font-size: .875rem; font-weight: 800; }
+.rc-pj-chip__n:empty { display: none; }
+.rc-pj-chip:hover { border-color: var(--rc-navy); color: var(--rc-red-dark); }
+.rc-pj-chip[aria-pressed="true"] { border-color: var(--rc-navy); background: var(--rc-navy); color: #fff; }
+.rc-pj-chip[aria-pressed="true"] svg { color: var(--rc-gold); }
+.rc-pj-chip[aria-pressed="true"] .rc-pj-chip__n { background: var(--rc-gold); color: var(--rc-navy-deep); }
+
+/* 2. Project-type cards --------------------------------------------------------
+   Kinds of work, not named jobs (the photos are stock). Only the title links. */
+.rc-pj-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.rc-pj-item { display: flex; min-width: 0; }
+.rc-pj-item[hidden] { display: none; }
+.rc-pj-card { display: flex; flex-direction: column; width: 100%; min-width: 0; overflow: hidden; border: 1px solid var(--rc-line); border-radius: var(--rc-radius); background: #fff; box-shadow: 0 1px 2px rgba(1, 31, 78, .05), 0 20px 36px -30px rgba(1, 31, 78, .6); }
+.rc-pj-card__media { overflow: hidden; border-bottom: 4px solid var(--rc-gold); background: var(--rc-navy); }
+.rc-pj-card__media img { width: 100%; aspect-ratio: 16 / 9.5; object-fit: cover; }
+.rc-pj-card__body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 1rem 1.3rem 1.25rem; }
+.rc-pj-card__tag { display: inline-flex; align-items: center; gap: .5rem; color: var(--rc-navy); font-size: .9375rem; font-weight: 700; line-height: 1.3; }
+.rc-pj-card__tag::before { content: ""; width: 1.5rem; height: 3px; border-radius: 2px; background: var(--rc-red); }
+.rc-pj-card__title { margin-top: .35rem; font-family: var(--rc-display); font-size: 1.375rem; font-stretch: 92%; font-weight: 800; line-height: 1.2; letter-spacing: -.005em; }
+.rc-pj-card__text { margin: .4rem 0 1rem; font-size: 1rem; line-height: 1.55; }
+.rc-pj-card__on { align-self: stretch; margin-top: auto; padding: .6rem .85rem; border-radius: var(--rc-radius-sm); background: var(--rc-soft); font-size: .9688rem; line-height: 1.4; }
+.rc-pj-card__on b { display: block; color: var(--rc-navy); font-size: .875rem; }
+
+/* 3. Pager: numbered square boxes (filled in by js/royal-chicago-projects.js) -- */
+.rc-pj-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem; margin-top: 1.75rem; }
+.rc-pj-pager[hidden] { display: none; }
+.rc-pj-pager__list { display: flex; flex-wrap: wrap; gap: .4rem; }
+.rc-pj-pager__btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-width: 2.85rem; height: 2.85rem; padding: 0 .75rem;
+  border: 1.5px solid var(--rc-line); border-radius: var(--rc-radius-sm); background: #fff; color: var(--rc-black);
+  font-family: var(--rc-font); font-size: 1rem; font-weight: 700; cursor: pointer; transition: background-color .18s, border-color .18s, color .18s;
+}
+.rc-pj-pager__list .rc-pj-pager__btn { padding: 0; }
+.rc-pj-pager__btn svg { width: 1rem; height: 1rem; }
+.rc-pj-pager__step--prev svg { transform: rotate(180deg); }
+.rc-pj-pager__btn:hover:not(:disabled) { border-color: var(--rc-navy); color: var(--rc-red-dark); }
+.rc-pj-pager__btn[aria-current="page"] { border-color: var(--rc-navy); background: var(--rc-navy); color: #fff; }
+.rc-pj-pager__btn:disabled { opacity: .45; cursor: default; }
+
+@media (max-width: 63.99rem) {
+  .rc-pj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+}
+@media (max-width: 37.49rem) {
+  .rc-pj-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .rc-pj-card__media img { aspect-ratio: 16 / 9; }
+  .rc-pj-card__body { padding: .9rem 1.1rem 1.1rem; }
+  .rc-pj-card__title { font-size: 1.3rem; }
+  /* Phones: chips without icons so they pack into four rows */
+  .rc-pj-filter { gap: .45rem .35rem; }
+  .rc-pj-chip { min-height: 2.6rem; padding: .35rem .35rem .35rem .7rem; font-size: .9688rem; gap: .35rem; }
+  .rc-pj-chip svg { display: none; }
+  .rc-pj-chip__n { min-width: 1.6rem; height: 1.6rem; }
+  .rc-pj-pager__word { display: none; }
+}
+
+/* Keeps a linked title's arrow on the same line as its last word */
+.rc-nw { white-space: nowrap; }
+
+/* 4. Shingle roof replacement, stage by stage ----------------------------------
+   Three stock photos, one per stage (not one job). Big photo + two below,
+   each with a numbered caption pill. Steps on the right. */
+.rc-pj-stages__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 1.75rem clamp(2rem, 4.5vw, 4rem); }
+.rc-pj-stages__media { display: grid; gap: .9rem; }
+.rc-pj-stages__main, .rc-pj-stages__thumbs figure { position: relative; overflow: hidden; border-radius: var(--rc-radius); background: var(--rc-navy); }
+.rc-pj-stages__main img { width: 100%; aspect-ratio: 16 / 9.6; object-fit: cover; object-position: 50% 30%; }
+.rc-pj-stages__thumbs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .9rem; }
+.rc-pj-stages__thumbs img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 45%; }
+.rc-pj-stages__thumbs figure:last-child img { object-position: 50% 30%; }
+.rc-pj-stages__media figcaption { position: absolute; left: .7rem; bottom: .7rem; display: inline-flex; align-items: center; gap: .5rem; max-width: calc(100% - 1.4rem); padding: .3rem .85rem .3rem .3rem; border-radius: 999px; background: rgba(1, 31, 78, .9); color: #fff; font-size: .9375rem; font-weight: 700; line-height: 1.25; }
+.rc-pj-stages__media figcaption span { display: grid; place-items: center; flex: none; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--rc-gold); color: var(--rc-navy-deep); font-family: var(--rc-display); font-weight: 800; }
+
+.rc-pj-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin-top: 1.2rem; }
+.rc-pj-facts li { padding: .65rem .85rem; border-left: 3px solid var(--rc-gold); border-radius: 0 10px 10px 0; background: var(--rc-soft); }
+.rc-pj-facts small { display: block; color: var(--rc-navy); font-size: .875rem; font-weight: 700; line-height: 1.3; }
+.rc-pj-facts strong { display: block; margin-top: .1rem; font-size: 1rem; line-height: 1.35; }
+.rc-pj-stages__steps { margin-top: 1rem; border-top: 1px solid var(--rc-line); }
+.rc-pj-stages__steps li { display: grid; grid-template-columns: 2.35rem minmax(0, 1fr); align-items: start; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--rc-line); }
+.rc-pj-stages__n { display: grid; place-items: center; width: 2.35rem; height: 2.35rem; border-radius: 50%; background: var(--rc-navy); color: var(--rc-gold); font-family: var(--rc-display); font-size: 1.15rem; font-weight: 800; }
+.rc-pj-stages__steps h3 { font-family: var(--rc-display); font-size: 1.2rem; font-stretch: 92%; font-weight: 800; line-height: 1.25; }
+.rc-pj-stages__steps p { margin-top: .15rem; font-size: 1rem; line-height: 1.5; }
+.rc-pj-stages__actions { margin-top: 1.35rem; }
+
+/* 5. Flat roof feature: copy and steps left, big photo right ------------------- */
+.rc-pj-feature__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 1.75rem clamp(2rem, 4.5vw, 4rem); }
+.rc-pj-steps { display: grid; gap: .65rem; margin-top: 1.25rem; }
+.rc-pj-steps li { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); align-items: start; gap: .85rem; padding: .9rem 1.1rem; border: 1px solid var(--rc-line); border-left: 4px solid var(--rc-gold); border-radius: 0 12px 12px 0; background: var(--rc-soft); }
+.rc-pj-steps__n { color: var(--rc-navy); font-family: var(--rc-display); font-size: 1.75rem; font-weight: 800; line-height: 1; }
+.rc-pj-steps h3 { font-family: var(--rc-display); font-size: 1.2rem; font-stretch: 92%; font-weight: 800; line-height: 1.25; }
+.rc-pj-steps p { margin-top: .15rem; font-size: 1rem; line-height: 1.5; }
+.rc-pj-feature__more { margin-top: 1.15rem; }
+.rc-pj-feature__actions { margin-top: 1.15rem; }
+.rc-pj-feature__photo { position: relative; overflow: hidden; align-self: stretch; min-height: 26rem; border-radius: var(--rc-radius); background: var(--rc-navy); }
+.rc-pj-feature__photo img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 62% 35%; }
+.rc-pj-feature__photo figcaption,
+.rc-pj-site__photo figcaption { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; padding: .8rem 1.05rem; border-left: 4px solid var(--rc-gold); border-radius: var(--rc-radius-sm); background: rgba(255, 255, 255, .96); font-size: 1rem; line-height: 1.45; }
+.rc-pj-feature__photo figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .7rem; font-weight: 600; }
+.rc-pj-feature__tag { padding: .15rem .6rem; border-radius: 999px; background: var(--rc-navy-tint); color: var(--rc-navy); font-size: .875rem; font-weight: 700; }
+
+/* 6. On every job: photo left, six habits right -------------------------------- */
+.rc-pj-site__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; gap: 1.75rem clamp(2rem, 4.5vw, 4rem); }
+.rc-pj-site__photo { position: relative; overflow: hidden; border-radius: var(--rc-radius); background: var(--rc-navy); }
+.rc-pj-site__photo img { width: 100%; aspect-ratio: 4 / 3.5; object-fit: cover; object-position: 38% 55%; }
+.rc-pj-site__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-top: 1.35rem; }
+.rc-pj-site__list li { display: flex; align-items: flex-start; gap: .85rem; padding: 1rem 1.05rem; border: 1px solid var(--rc-line); border-radius: var(--rc-radius); background: #fff; }
+.rc-pj-site__list strong { display: block; font-size: 1.0625rem; line-height: 1.3; }
+.rc-pj-site__list span:not(.rc-badge) { display: block; margin-top: .15rem; font-size: 1rem; line-height: 1.45; }
+
+/* 7. Shared parts on this page -------------------------------------------------- */
+.rc-pj-gallery .rc-head__text { max-width: 30rem; }
+.rc-pj-faq .rc-faq__help, .rc-pj-faq .rc-faq__list details[open] { background: #fff; }
+
+@media (max-width: 63.99rem) {
+  .rc-pj-stages__grid, .rc-pj-feature__grid, .rc-pj-site__grid { grid-template-columns: minmax(0, 1fr); }
+  .rc-pj-stages__media, .rc-pj-site__photo { max-width: 44rem; }
+  .rc-pj-feature__photo { min-height: 0; aspect-ratio: 16 / 10; }
+}
+@media (max-width: 40rem) {
+  .rc-pj-facts { grid-template-columns: minmax(0, 1fr); gap: .45rem; }
+  .rc-pj-facts li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .5rem; padding: .5rem .8rem; }
+  .rc-pj-facts small::after { content: ":"; }
+  .rc-pj-site__list { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+  .rc-pj-site__list li { padding: .85rem .95rem; }
+  .rc-pj-stages__thumbs { gap: .75rem; }
+  .rc-pj-stages__media figcaption { left: .5rem; bottom: .5rem; max-width: calc(100% - 1rem); font-size: .9375rem; }
+  /* Phones: the small photos and both photo captions move under the photo, so nothing covers it */
+  .rc-pj-stages__thumbs figure { overflow: visible; border-radius: 0; background: none; }
+  .rc-pj-stages__thumbs img { border-radius: 12px; }
+  .rc-pj-stages__thumbs figcaption { position: static; align-items: flex-start; max-width: none; margin-top: .45rem; padding: 0; border-radius: 0; background: none; color: var(--rc-black); font-size: .9375rem; }
+  .rc-pj-stages__thumbs figcaption span { width: 1.5rem; height: 1.5rem; margin-top: -.05rem; font-size: .875rem; }
+  .rc-pj-steps li { grid-template-columns: 1.6rem minmax(0, 1fr); gap: .65rem; padding: .8rem .9rem; }
+  .rc-pj-steps__n { font-size: 1.45rem; }
+  .rc-pj-feature__photo, .rc-pj-site__photo { overflow: visible; min-height: 0; aspect-ratio: auto; border-radius: 0; background: none; }
+  .rc-pj-feature__photo img { position: static; height: auto; aspect-ratio: 16 / 10; }
+  .rc-pj-feature__photo img, .rc-pj-site__photo img { border-radius: var(--rc-radius); }
+  .rc-pj-site__photo img { aspect-ratio: 16 / 11; }
+  .rc-pj-feature__photo figcaption, .rc-pj-site__photo figcaption { position: static; margin-top: .6rem; padding: .6rem .85rem; font-size: .9688rem; }
+  .rc-pj-feature__photo figcaption { background: var(--rc-soft); }
+  .rc-pj-site__photo figcaption { background: #fff; }
+}

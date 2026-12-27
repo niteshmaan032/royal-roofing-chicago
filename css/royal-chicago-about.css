@@ -1,0 +1,99 @@
+/* ==========================================================================
+   Royal Roofing Chicago: About Us page (classes rc-ab-*)
+   Laid out like Astoria's approved About page, in this site's look. Uses the
+   shared page hero (tall), trust band, roofline service cards, areas chips,
+   banner, reviews, FAQ and bottom contact components; this file only adds
+   the page's own pieces and a few background tweaks.
+   Section order (never two dark sections touching):
+     hero (photo + navy) · trust (white) · story (soft) · values (navy) ·
+     services (soft) · licensed & insured (white) · areas (soft) ·
+     banner (photo + navy) · reviews (soft) · FAQ (white) ·
+     bottom contact (soft) · footer (gold band + navy)
+
+     0. Hero photo
+     1. Story: photo pair with the roofline edge + 35+ card
+     2. What we stand for (solid navy)
+     3. Licensed & insured + company facts card
+     4. Background tweaks for shared blocks on soft sections
+   ========================================================================== */
+
+/* 0. Hero photo: rc-roofer-shingles-brick-house, mirrored so the roofer sits
+   on the clear right side of the page hero instead of under the navy fade.
+   The photo has no lettering, so mirroring it is safe. */
+.rc-ab-hero .rc-hero__bg { transform: scaleX(-1); }
+
+/* 1. Story ----------------------------------------------------------------
+   The main photo's bottom edge is cut at a roof pitch rising to the right
+   and trimmed with a gold strip, like the service cards. A second photo
+   with a white ring fills the cut-away corner on the right, and the navy
+   35+ card sits at the top right, so the people in the main photo stay
+   clear. */
+.rc-ab-story__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: clamp(2rem, 4.5vw, 4.5rem); }
+.rc-ab-story__media { position: relative; padding-bottom: 2.25rem; }
+.rc-ab-story__main { position: relative; aspect-ratio: 4 / 3.2; overflow: hidden; border-radius: var(--rc-radius) var(--rc-radius) 0 0; background: var(--rc-gold); clip-path: polygon(0 0, 100% 0, 100% 80%, 0 100%); }
+.rc-ab-story__main img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 10% 40%; clip-path: polygon(0 0, 100% 0, 100% calc(80% - 7px), 0 calc(100% - 7px)); }
+.rc-ab-story__inset { position: absolute; right: 1.25rem; bottom: 0; width: 46%; overflow: hidden; border: 6px solid #fff; border-radius: var(--rc-radius); background: var(--rc-navy); box-shadow: var(--rc-shadow); }
+.rc-ab-story__inset img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 30%; }
+.rc-ab-story__years { position: absolute; top: 1.1rem; right: 1.1rem; display: flex; align-items: center; gap: .75rem; max-width: 15rem; padding: .7rem 1rem .7rem .85rem; border-left: 4px solid var(--rc-gold); border-radius: var(--rc-radius-sm); background: var(--rc-navy); color: #fff; box-shadow: var(--rc-shadow); }
+.rc-ab-story__years strong { color: var(--rc-gold); font-family: var(--rc-display); font-size: 2.1rem; font-stretch: 92%; font-weight: 800; line-height: 1; }
+.rc-ab-story__years span { font-size: .9688rem; font-weight: 600; line-height: 1.3; }
+.rc-ab-story__body .rc-about__points { margin-top: 1.25rem; }
+@media (max-width: 63.99rem) {
+  .rc-ab-story__grid { grid-template-columns: minmax(0, 1fr); }
+  .rc-ab-story__media { max-width: 42rem; }
+}
+@media (max-width: 35rem) {
+  .rc-ab-story__media { padding-bottom: 1.5rem; }
+  .rc-ab-story__inset { right: .75rem; width: 48%; border-width: 4px; }
+  .rc-ab-story__years { top: .75rem; right: .75rem; padding: .55rem .8rem .55rem .7rem; }
+  .rc-ab-story__years strong { font-size: 1.75rem; }
+  .rc-ab-story__years span { font-size: .9063rem; }
+}
+
+/* 2. What we stand for: solid navy, photo left, four values right -------- */
+.rc-ab-values { background: var(--rc-navy); color: #fff; }
+.rc-ab-values__text { color: rgba(255, 255, 255, .92); }
+.rc-ab-values__grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: stretch; gap: 1.25rem; }
+.rc-ab-values__photo { position: relative; min-height: 20rem; overflow: hidden; border-radius: var(--rc-radius); background: var(--rc-navy-deep); }
+.rc-ab-values__photo img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 35%; }
+.rc-ab-values__tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.rc-ab-value { padding: 1.35rem 1.35rem 1.3rem; border: 1px solid rgba(255, 255, 255, .16); border-radius: var(--rc-radius); background: var(--rc-navy-2); }
+.rc-ab-value .rc-badge { width: 3rem; height: 3rem; }
+.rc-ab-value .rc-badge svg { width: 1.35rem; height: 1.35rem; }
+.rc-ab-value h3 { margin-top: .9rem; font-family: var(--rc-display); font-size: 1.3rem; font-stretch: 92%; font-weight: 800; line-height: 1.2; }
+.rc-ab-value p { margin-top: .35rem; color: rgba(255, 255, 255, .94); font-size: 1rem; line-height: 1.55; }
+@media (max-width: 63.99rem) {
+  .rc-ab-values__grid { grid-template-columns: minmax(0, 1fr); }
+  .rc-ab-values__photo { min-height: 0; aspect-ratio: 16 / 8; }
+}
+@media (max-width: 35rem) {
+  .rc-ab-values__photo { aspect-ratio: 4 / 3; }
+  .rc-ab-values__tiles { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+  .rc-ab-value { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 1rem; padding: 1.1rem; }
+  .rc-ab-value .rc-badge { grid-row: span 2; width: 2.85rem; height: 2.85rem; }
+  .rc-ab-value h3 { margin-top: .15rem; font-size: 1.2rem; }
+}
+
+/* 3. Licensed & insured: the answer left, a company facts card right ------ */
+.rc-ab-licensed__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 1.75rem clamp(2rem, 4.5vw, 4.5rem); }
+.rc-ab-licensed__copy > p:not(.rc-eyebrow):not(.rc-lede) { margin-top: .8rem; }
+.rc-ab-licensed__actions { margin-top: 1.35rem; }
+.rc-ab-facts { padding: 1.35rem 1.5rem .6rem; border: 1px solid var(--rc-line); border-top: 4px solid var(--rc-gold); border-radius: var(--rc-radius); background: var(--rc-soft); }
+.rc-ab-facts__head { display: flex; align-items: center; gap: .9rem; padding-bottom: 1rem; border-bottom: 2px solid var(--rc-navy); }
+.rc-ab-facts__head strong { display: block; font-family: var(--rc-display); font-size: 1.35rem; font-stretch: 92%; font-weight: 800; line-height: 1.2; }
+.rc-ab-facts__head span:not(.rc-badge) { display: block; font-size: 1rem; }
+.rc-ab-facts__list > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: .25rem 1rem; padding: .7rem 0; border-bottom: 1px solid var(--rc-line); }
+.rc-ab-facts__list > div:last-child { border-bottom: 0; }
+.rc-ab-facts__list dt { color: var(--rc-navy); font-size: .9688rem; font-weight: 700; line-height: 1.5; }
+.rc-ab-facts__list dd { margin: 0; font-size: 1rem; font-weight: 500; line-height: 1.5; }
+.rc-ab-facts__list a { color: var(--rc-red-dark); font-weight: 700; transition: color .18s; }
+.rc-ab-facts__list a:hover { color: var(--rc-navy); }
+@media (max-width: 63.99rem) { .rc-ab-licensed__grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 30rem) {
+  .rc-ab-facts { padding: 1.1rem 1.1rem .4rem; }
+  .rc-ab-facts__list > div { grid-template-columns: minmax(0, 1fr); gap: 0; padding: .6rem 0; }
+}
+
+/* 4. Shared blocks on soft sections: the Google card turns white so it
+   still reads as a card. */
+.rc-ab-reviews .rc-gcard { background: #fff; }

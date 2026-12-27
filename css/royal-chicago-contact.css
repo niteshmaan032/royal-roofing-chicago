@@ -1,0 +1,111 @@
+/* ==========================================================================
+   Royal Roofing Chicago: Contact Us page (classes rc-ct-*)
+   Laid out like Astoria's approved contact page, in this site's look.
+   Uses the shared hero, quote form, reviews, areas chips, banner, FAQ and
+   bottom contact components; this file only adds the page's own pieces.
+   Section order (never two dark sections touching):
+     hero (photo + navy) · steps (white) · ways to reach us (soft) ·
+     reviews (white) · visit us (soft) · 24/7 banner (photo + navy) ·
+     FAQ (white) · bottom contact (soft) · footer (gold band + navy)
+
+     1. Hero form: Email row, wider card at 1280px+, fold fit at 1440x630
+     2. Steps strip
+     3. Ways to reach us
+     4. Visit us in Lakeview (map + address bar, photo + nearby chips)
+   ========================================================================== */
+
+/* 1. Hero form ------------------------------------------------------------
+   The contact form adds an optional Email next to Address. At 1280px+ the
+   card is 32rem wide so "Street address in Chicago" fits beside the Email;
+   at 1024-1279px and on narrow phones the two stack. A slightly shorter
+   message box and tighter gaps keep the whole card (with Google 5-Stars)
+   above the fold at 1440x630. */
+.rc-ct-hero .rc-crumbs { margin-bottom: .7rem; }
+.rc-ct-optional { font-weight: 500; }
+.rc-ct-card .rc-form { gap: .5rem; }
+.rc-ct-card .rc-field__input--area { height: 4.3rem; min-height: 3.5rem; }
+.rc-ct-card .rc-form__google { margin-top: -.25rem; }
+@media (min-width: 80rem) {
+  .rc-ct-hero .rc-hero__inner { grid-template-columns: minmax(0, 1fr) 32rem; }
+}
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+  .rc-ct-card__pair { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 39.99rem) {
+  .rc-ct-card__pair { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 2. Steps strip: white, under the hero's gold edge; gold number badges --- */
+.rc-ct-steps { border-bottom: 1px solid var(--rc-line); background: #fff; }
+.rc-ct-steps__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rc-ct-steps__list li { display: flex; align-items: center; gap: .9rem; padding: 1.15rem 1.25rem; }
+.rc-ct-steps__list li:first-child { padding-left: 0; }
+.rc-ct-steps__list li + li { border-left: 1px solid var(--rc-line); }
+.rc-ct-steps__n { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--rc-gold); color: var(--rc-navy-deep); font-family: var(--rc-display); font-size: 1.25rem; font-weight: 800; }
+.rc-ct-steps__list strong { display: block; font-size: 1.0625rem; line-height: 1.3; }
+.rc-ct-steps__list small { display: block; margin-top: .1rem; font-size: .9688rem; line-height: 1.4; }
+@media (max-width: 47.99rem) {
+  .rc-ct-steps__list { grid-template-columns: minmax(0, 1fr); }
+  .rc-ct-steps__list li { padding: .85rem 0; }
+  .rc-ct-steps__list li + li { border-left: 0; border-top: 1px solid var(--rc-line); }
+  .rc-ct-steps__n { width: 2.5rem; height: 2.5rem; font-size: 1.15rem; }
+}
+
+/* 3. Ways to reach us: four white cards with a gold top rule ------------- */
+.rc-ct-ways__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+.rc-ct-way { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 1.35rem 1.35rem 1.3rem; border: 1px solid var(--rc-line); border-top: 4px solid var(--rc-gold); border-radius: var(--rc-radius); background: #fff; }
+.rc-ct-way h3 { margin-top: .95rem; font-family: var(--rc-display); font-size: 1.3rem; font-stretch: 92%; font-weight: 800; line-height: 1.2; }
+.rc-ct-way > p { margin-top: .35rem; margin-bottom: 1rem; font-size: 1rem; line-height: 1.55; }
+.rc-ct-way .rc-ct-way__addr { font-weight: 600; }
+.rc-ct-way__link { display: inline-flex; align-items: center; gap: .45rem; margin-top: auto; color: var(--rc-red-dark); font-weight: 700; transition: color .18s, gap .18s; }
+.rc-ct-way__link svg { flex: none; width: 1.05rem; height: 1.05rem; }
+.rc-ct-way__link:hover { gap: .6rem; color: var(--rc-navy); }
+.rc-ct-way__social { display: flex; gap: .55rem; margin-top: auto; }
+.rc-ct-way__social a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--rc-navy); color: #fff; transition: background-color .18s, color .18s; }
+.rc-ct-way__social a:hover { background: var(--rc-red); }
+.rc-ct-way__social svg { width: 1.1rem; height: 1.1rem; }
+@media (max-width: 74.99rem) { .rc-ct-ways__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) {
+  .rc-ct-ways__grid { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+  .rc-ct-way { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 0 1rem; padding: 1.1rem; }
+  .rc-ct-way .rc-badge { grid-row: span 3; width: 2.85rem; height: 2.85rem; }
+  .rc-ct-way .rc-badge svg { width: 1.3rem; height: 1.3rem; }
+  .rc-ct-way h3 { margin-top: 0; font-size: 1.2rem; }
+  .rc-ct-way > p { margin-bottom: .6rem; }
+  .rc-ct-way__link, .rc-ct-way__social { margin-top: 0; }
+}
+
+/* 4. Visit us in Lakeview: big map with the address bar under it (left),
+   photo + nearby neighborhood chips (right). The map has a fixed, short
+   height (Nitesh: "map is too big"); the photo on the right fills whatever
+   height is left so both columns end level. Chips are plain text, not links. */
+.rc-ct-visit__grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: stretch; gap: 1.5rem; }
+.rc-ct-visit__place { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--rc-line); border-radius: var(--rc-radius); background: #fff; }
+.rc-ct-visit__map { flex: 1 0 19rem; min-height: 19rem; background: var(--rc-navy-tint); }
+.rc-ct-visit__map iframe { display: block; width: 100%; height: 100%; min-height: 19rem; border: 0; }
+.rc-ct-visit__address { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.25rem; border-top: 4px solid var(--rc-gold); background: var(--rc-navy); color: #fff; }
+.rc-ct-visit__body { min-width: 0; font-size: 1.0625rem; font-weight: 600; line-height: 1.4; }
+.rc-ct-visit__body small { display: block; color: rgba(255, 255, 255, .85); font-size: .9063rem; font-weight: 500; }
+.rc-ct-visit__go { display: inline-flex; align-items: center; gap: .45rem; margin-left: auto; color: #fff; font-weight: 700; white-space: nowrap; transition: color .18s, gap .18s; }
+.rc-ct-visit__go svg { flex: none; width: 1.05rem; height: 1.05rem; color: var(--rc-gold); }
+.rc-ct-visit__go:hover { gap: .6rem; color: var(--rc-gold); }
+.rc-ct-visit__side { display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; }
+.rc-ct-visit__photo { position: relative; flex: 1; min-height: 9rem; overflow: hidden; border-radius: var(--rc-radius); background: var(--rc-navy); }
+.rc-ct-visit__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 45%; }
+.rc-ct-visit__near { flex: 1; padding: 1.25rem 1.35rem; border: 1px solid var(--rc-line); border-radius: var(--rc-radius); background: #fff; }
+.rc-ct-visit__near > p { font-size: 1rem; line-height: 1.55; }
+.rc-ct-visit__near .rc-areas__chips { gap: .5rem; margin-top: .95rem; }
+.rc-ct-visit__near .rc-areas__chips .rc-chip { min-height: 2.6rem; padding: .4rem .9rem .4rem .75rem; font-size: .9688rem; }
+@media (max-width: 63.99rem) {
+  .rc-ct-visit__grid { grid-template-columns: minmax(0, 1fr); }
+  .rc-ct-visit__side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
+}
+@media (max-width: 40rem) {
+  .rc-ct-visit__map { flex-basis: 16rem; min-height: 16rem; }
+  .rc-ct-visit__map iframe { min-height: 16rem; }
+  .rc-ct-visit__photo { flex: none; height: 12rem; }
+  .rc-ct-visit__address { flex-wrap: wrap; padding: .95rem 1rem; }
+  .rc-ct-visit__go { flex-basis: 100%; margin-left: 0; padding-top: .7rem; border-top: 1px solid rgba(255, 255, 255, .18); }
+  .rc-ct-visit__side { display: flex; }
+  .rc-ct-visit__near { padding: 1.1rem; }
+}

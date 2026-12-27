@@ -1,0 +1,171 @@
+/* ==========================================================================
+   Royal Roofing Chicago: All Other Roofing (all-other-roofing.html)
+   Page-only layout on top of royal-chicago.css and royal-chicago-sections.css.
+   Class prefix rc-ao-*. Nothing here is sticky (only the shared header is).
+
+   Order (never two dark sections touching):
+     hero (photo + navy) / index (white) / shingle (soft) / residential (white) /
+     commercial (soft) / roof repair (white) / roof replacement (soft) /
+     photo banner (dark) / roof inspection (white) / emergency (soft) /
+     siding (white) / masonry (soft) / building types (white) / not sure (soft) /
+     reviews (white) / FAQ (soft) / contact (white) / footer (gold band + navy)
+
+     1. Anchors
+     2. Quick-jump index
+     3. Service sections: roofline photo, Common on strip, lists, foot
+     4. Building types with service links
+     5. Not sure which service
+     6. FAQ on a soft section
+   ========================================================================== */
+
+/* 1. Anchors: section links stop below the sticky header -------------------- */
+html { scroll-behavior: smooth; }
+.rc-ao-svc, .rc-ao-index, #building-types, #reviews, #faq { scroll-margin-top: 5.4rem; }
+@media (max-width: 47.99rem) { .rc-ao-svc, .rc-ao-index, #building-types, #reviews, #faq { scroll-margin-top: 4.6rem; } }
+
+/* 2. Quick-jump index ----------------------------------------------------------
+   Nine tiles for the sections below (down chevron) and a navy Flat Roofing tile
+   that leaves the page (arrow). 5 across from 1200px, 2 across below. */
+.rc-ao-index { border-bottom: 1px solid var(--rc-line); background: #fff; }
+.rc-ao-index__head { margin-bottom: clamp(1.1rem, .9rem + .8vw, 1.5rem); }
+.rc-ao-index__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .75rem; }
+.rc-ao-index__link { display: flex; align-items: center; gap: .8rem; height: 100%; min-height: 4.6rem; padding: .8rem .85rem .8rem .9rem; border: 1px solid var(--rc-line); border-radius: 12px; background: #fff; transition: border-color .18s, background-color .18s, color .18s; }
+.rc-ao-index__icon { display: grid; place-items: center; flex: none; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--rc-navy-tint); color: var(--rc-navy); transition: background-color .18s, color .18s; }
+.rc-ao-index__icon svg { width: 1.2rem; height: 1.2rem; }
+.rc-ao-index__text { flex: 1; min-width: 0; }
+.rc-ao-index__name { display: block; font-family: var(--rc-display); font-size: 1.125rem; font-stretch: 92%; font-weight: 800; line-height: 1.2; transition: color .18s; }
+.rc-ao-index__note { display: block; margin-top: .12rem; font-size: .9688rem; line-height: 1.35; }
+.rc-ao-index__go { flex: none; width: 1.1rem; height: 1.1rem; color: var(--rc-red); stroke-width: 2.6; }
+.rc-ao-index__link:hover { border-color: var(--rc-navy); background: var(--rc-soft); }
+.rc-ao-index__link:hover .rc-ao-index__name { color: var(--rc-red-dark); }
+.rc-ao-index__link:hover .rc-ao-index__icon { background: var(--rc-navy); color: var(--rc-gold); }
+.rc-ao-index__link--flat { border-color: var(--rc-navy); background: var(--rc-navy); color: #fff; }
+.rc-ao-index__link--flat .rc-ao-index__icon { background: var(--rc-gold); color: var(--rc-navy); }
+.rc-ao-index__link--flat .rc-ao-index__note { color: rgba(255, 255, 255, .9); }
+.rc-ao-index__link--flat .rc-ao-index__go { color: var(--rc-gold); }
+.rc-ao-index__link--flat:hover { border-color: var(--rc-navy-deep); background: var(--rc-navy-deep); }
+.rc-ao-index__link--flat:hover .rc-ao-index__name { color: var(--rc-gold); }
+.rc-ao-index__link--flat:hover .rc-ao-index__icon { background: var(--rc-gold); color: var(--rc-navy); }
+/* 1200px+: 5 across, so each tile stacks (icon and chevron on top, then the name and note) */
+@media (min-width: 75rem) {
+  .rc-ao-index__link { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .65rem .5rem; padding: .9rem 1rem 1rem; }
+  .rc-ao-index__icon { grid-area: 1 / 1; }
+  .rc-ao-index__go { grid-area: 1 / 2; }
+  .rc-ao-index__text { grid-area: 2 / 1 / 3 / 3; }
+}
+@media (max-width: 74.99rem) { .rc-ao-index__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 30rem) {
+  .rc-ao-index__grid { gap: .55rem; }
+  .rc-ao-index__link { flex-direction: column; align-items: flex-start; gap: .5rem; min-height: 0; padding: .75rem .8rem .8rem; }
+  .rc-ao-index__icon { width: 2.3rem; height: 2.3rem; }
+  .rc-ao-index__icon svg { width: 1.1rem; height: 1.1rem; }
+  .rc-ao-index__name { font-size: 1.0625rem; }
+  .rc-ao-index__note { font-size: .9375rem; }
+  .rc-ao-index__go { display: none; }
+}
+
+/* 3. Service sections ----------------------------------------------------------
+   Photo left, copy right, the same way every time, so the eye always finds the
+   heading in the same place. The photo takes the site's roofline cut: its bottom
+   edge rises to the right like a roof pitch, with a gold strip along the slope
+   (metal flashing) and the navy icon badge sitting on it. Under the photo, a
+   strip names the Chicago buildings the service is most common on. */
+.rc-ao-svc { --rc-ao-bg: #fff; --rc-ao-panel: var(--rc-soft); }
+.rc-ao-svc.rc-section--soft { --rc-ao-bg: var(--rc-soft); --rc-ao-panel: #fff; }
+.rc-ao-svc__grid { display: grid; grid-template-columns: minmax(0, 4.6fr) minmax(0, 6.8fr); align-items: center; gap: 1.5rem clamp(2rem, 4.2vw, 4rem); }
+.rc-ao-svc__media { min-width: 0; }
+.rc-ao-svc__top { position: relative; }
+.rc-ao-svc__photo { position: relative; overflow: hidden; aspect-ratio: 4 / 3.05; border-radius: var(--rc-radius) var(--rc-radius) 0 0; background: var(--rc-gold); clip-path: polygon(0 0, 100% 0, 100% 82%, 0 100%); }
+.rc-ao-svc__photo img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; clip-path: polygon(0 0, 100% 0, 100% calc(82% - 8px), 0 calc(100% - 8px)); }
+.rc-ao-svc__badge { position: absolute; right: 1.6rem; top: calc(84% - 2rem - 4px); width: 4rem; height: 4rem; box-shadow: 0 0 0 6px var(--rc-ao-bg); }
+.rc-ao-svc__badge svg { width: 1.8rem; height: 1.8rem; }
+.rc-ao-svc__common { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .6rem; margin-top: .9rem; padding: .7rem 1rem; border-left: 4px solid var(--rc-gold); border-radius: var(--rc-radius-sm); background: var(--rc-ao-panel); font-size: 1rem; font-weight: 600; line-height: 1.4; }
+.rc-ao-svc__common b { color: var(--rc-navy); font-size: .9375rem; font-weight: 700; }
+
+.rc-ao-svc__body { min-width: 0; }
+.rc-ao-svc__intro { max-width: 42rem; margin-top: .75rem; font-size: 1.0938rem; line-height: 1.6; }
+.rc-ao-svc__lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1.2rem; border: 1px solid var(--rc-line); border-radius: var(--rc-radius); background: var(--rc-ao-panel); }
+.rc-ao-svc__list { min-width: 0; padding: 1.05rem 1.2rem 1.15rem; }
+.rc-ao-svc__list + .rc-ao-svc__list { border-left: 1px solid var(--rc-line); }
+.rc-ao-svc__list h3 { margin-bottom: .65rem; color: var(--rc-navy); font-family: var(--rc-display); font-size: 1.1875rem; font-stretch: 92%; font-weight: 800; line-height: 1.2; }
+.rc-ao-svc__list .rc-ticks, .rc-ao-signs { display: grid; gap: .5rem; font-size: 1rem; line-height: 1.45; }
+.rc-ao-svc__list .rc-ticks li, .rc-ao-signs li { display: flex; align-items: flex-start; gap: .6rem; font-weight: 500; }
+.rc-ao-svc__list .rc-ticks svg { margin-top: .05rem; }
+.rc-ao-signs svg { flex: none; width: 1.3rem; height: 1.3rem; margin-top: .05rem; color: var(--rc-red-dark); stroke-width: 2.2; }
+
+.rc-ao-svc__foot { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.5rem; margin-top: 1.3rem; }
+.rc-ao-svc__guide { display: flex; align-items: flex-start; gap: .55rem; max-width: 36rem; font-size: 1rem; line-height: 1.45; }
+.rc-ao-svc__guide svg { flex: none; width: 1.25rem; height: 1.25rem; margin-top: .1rem; color: var(--rc-navy); }
+
+/* 768-1199px: the photo sits beside the group, heading, and intro; the lists and
+   the foot run full width underneath (the body's children join the grid). */
+@media (min-width: 48rem) and (max-width: 74.99rem) {
+  .rc-ao-svc__grid { grid-template-rows: auto auto 1fr auto auto; align-items: start; row-gap: 0; }
+  .rc-ao-svc__body { display: contents; }
+  .rc-ao-svc__media { grid-area: 1 / 1 / 4 / 2; }
+  .rc-ao-svc__body > .rc-eyebrow { grid-area: 1 / 2; justify-self: start; }
+  .rc-ao-svc__body > .rc-title { grid-area: 2 / 2; }
+  .rc-ao-svc__intro { grid-area: 3 / 2; }
+  .rc-ao-svc__lists { grid-area: 4 / 1 / 5 / 3; margin-top: 1.4rem; }
+  .rc-ao-svc__foot { grid-area: 5 / 1 / 6 / 3; }
+  .rc-ao-svc__badge { right: 1.2rem; top: calc(84% - 1.75rem - 4px); width: 3.5rem; height: 3.5rem; }
+  .rc-ao-svc__badge svg { width: 1.6rem; height: 1.6rem; }
+}
+/* Phones: one column, photo on top, then the copy */
+@media (max-width: 47.99rem) {
+  .rc-ao-svc__grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 47.99rem) {
+  .rc-ao-svc__photo { aspect-ratio: 16 / 10; clip-path: polygon(0 0, 100% 0, 100% 84%, 0 100%); }
+  .rc-ao-svc__photo img { clip-path: polygon(0 0, 100% 0, 100% calc(84% - 6px), 0 calc(100% - 6px)); }
+  .rc-ao-svc__badge { right: 1rem; top: calc(85.5% - 1.6rem - 3px); width: 3.2rem; height: 3.2rem; box-shadow: 0 0 0 5px var(--rc-ao-bg); }
+  .rc-ao-svc__badge svg { width: 1.45rem; height: 1.45rem; }
+  .rc-ao-svc__common { margin-top: .75rem; padding: .6rem .85rem; font-size: .9688rem; }
+  .rc-ao-svc__intro { font-size: 1.0313rem; }
+}
+@media (max-width: 35rem) {
+  .rc-ao-svc__lists { grid-template-columns: minmax(0, 1fr); }
+  .rc-ao-svc__list { padding: .95rem 1rem 1rem; }
+  .rc-ao-svc__list + .rc-ao-svc__list { border-left: 0; border-top: 1px solid var(--rc-line); }
+  .rc-ao-svc__foot .rc-btn { width: 100%; }
+}
+
+/* 4. Building types: homepage .rc-type cards, plus the services each one needs most */
+.rc-ao-fit__links { display: grid; gap: .4rem; margin: .8rem 0 1.1rem; }
+.rc-ao-fit__links a { display: inline-flex; align-items: center; gap: .4rem; color: var(--rc-red-dark); font-size: 1rem; font-weight: 700; line-height: 1.35; transition: color .18s, gap .18s; }
+.rc-ao-fit__links svg { flex: none; width: .95rem; height: .95rem; stroke-width: 2.4; }
+.rc-ao-fit__links a:hover { gap: .6rem; color: var(--rc-navy); }
+@media (min-width: 64rem) { .rc-ao-fit .rc-type h3 { min-height: 2.4em; } }
+@media (max-width: 35rem) {
+  .rc-ao-fit .rc-type .rc-badge { grid-row: span 1; }
+  .rc-ao-fit .rc-type h3 { align-self: center; }
+  .rc-ao-fit__links { display: flex; flex-wrap: wrap; grid-column: 1 / -1; gap: .45rem 1.1rem; margin: .8rem 0 0; }
+  .rc-ao-fit__links a { white-space: nowrap; }
+}
+
+/* 5. Not sure which service: copy left, "What are you seeing?" right ------------- */
+.rc-ao-help__card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 1.75rem clamp(2rem, 4vw, 3.75rem); padding: clamp(1.25rem, .9rem + 1.6vw, 2.25rem); border: 1px solid var(--rc-line); border-top: 4px solid var(--rc-gold); border-radius: var(--rc-radius); background: #fff; }
+.rc-ao-help__badges { display: flex; flex-wrap: wrap; gap: .9rem 1.4rem; margin-top: 1.3rem; }
+.rc-ao-help__badges li { display: flex; align-items: center; gap: .65rem; line-height: 1.3; }
+.rc-ao-help__badges strong { display: block; font-size: 1rem; }
+.rc-ao-help__badges small { display: block; font-size: .9375rem; }
+.rc-ao-help__badges .rc-stars { display: block; font-size: 1.05rem; }
+.rc-ao-help__g { display: grid; place-items: center; flex: none; width: 2.85rem; height: 2.85rem; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px var(--rc-line); }
+.rc-ao-help__g svg { width: 1.5rem; height: 1.5rem; }
+.rc-ao-help__actions { margin-top: 1.4rem; }
+.rc-ao-help__see { padding: 1.15rem 1.3rem .6rem; border-radius: var(--rc-radius); background: var(--rc-soft); }
+.rc-ao-help__see-title { color: var(--rc-navy); font-family: var(--rc-display); font-size: 1.35rem; font-stretch: 92%; font-weight: 800; line-height: 1.2; }
+.rc-ao-help__list { margin-top: .5rem; }
+.rc-ao-help__list li { display: flex; align-items: center; justify-content: space-between; gap: .4rem 1rem; padding: .75rem 0; font-size: 1rem; font-weight: 500; line-height: 1.4; }
+.rc-ao-help__list li + li { border-top: 1px solid var(--rc-line); }
+.rc-ao-help__list a { display: inline-flex; align-items: center; gap: .35rem; flex: none; color: var(--rc-red-dark); font-weight: 700; white-space: nowrap; transition: color .18s, gap .18s; }
+.rc-ao-help__list svg { width: .95rem; height: .95rem; stroke-width: 2.4; }
+.rc-ao-help__list a:hover { gap: .55rem; color: var(--rc-navy); }
+@media (max-width: 63.99rem) { .rc-ao-help__card { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 30rem) {
+  .rc-ao-help__list li { flex-direction: column; align-items: flex-start; }
+  .rc-ao-help__see { padding-inline: 1rem; }
+}
+
+/* 6. FAQ on a soft section: the open answer and the help box turn white --------- */
+.rc-ao-faq .rc-faq__help, .rc-ao-faq .rc-faq__list details[open] { background: #fff; }

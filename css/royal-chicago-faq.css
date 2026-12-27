@@ -1,0 +1,125 @@
+/* ==========================================================================
+   Royal Roofing Chicago: faq.html
+   Loads after css/royal-chicago.css and css/royal-chicago-sections.css. The
+   answers reuse the homepage accordion (.rc-faq__list, one open per topic);
+   this file adds the hero search, the numbered topic rail (Astoria's layout,
+   Sean-approved), the topic groups, "Still have a question?" and the light
+   version of the four steps. Prefix rc-fq-.
+
+     1. Hero search
+     2. Topic rail (desktop: sticky, scrolls on its own; the one sticky
+        element besides the header)
+     3. Topic groups
+     4. Still have a question?
+     5. How a roofing job works (light steps)
+     6. Responsive: the rail becomes a row of numbered chips
+   ========================================================================== */
+
+/* 1. Hero search (in the copy column, so the photo stays clear on the right) --- */
+.rc-fq-hero .rc-hero__title { max-width: 41rem; }
+.rc-fq-search { max-width: 33rem; margin-top: 1.2rem; }
+.rc-fq-search__top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .15rem 1rem; margin-bottom: .45rem; }
+.rc-fq-search__label { font-size: .9375rem; font-weight: 700; }
+.rc-fq-search__field { position: relative; }
+.rc-fq-search__field svg { position: absolute; top: 50%; left: 1rem; width: 1.15rem; height: 1.15rem; color: var(--rc-navy); transform: translateY(-50%); pointer-events: none; }
+.rc-fq-search__field input { width: 100%; min-height: 3.1rem; padding: .6rem 1rem .6rem 2.8rem; border: 2px solid transparent; border-radius: 999px; background: #fff; color: var(--rc-black); font-size: 1rem; font-weight: 500; }
+.rc-fq-search__field input::placeholder { color: #5D6676; }
+.rc-fq-search__field input:focus { border-color: var(--rc-gold); outline: none; box-shadow: 0 0 0 4px rgba(255, 192, 46, .3); }
+.rc-fq-search__status { color: rgba(255, 255, 255, .92); font-size: .9375rem; line-height: 1.4; }
+
+/* 2. Topic rail --------------------------------------------------------------
+   Number box on the left, the topic's icon on the right (Sean, Dec 7). Rows are
+   sized so all 10 topics fit under the sticky header on Sean's 1440x630 screen. */
+.rc-fq-body__inner { display: grid; grid-template-columns: minmax(0, 18.5rem) minmax(0, 1fr); align-items: start; gap: clamp(1.5rem, 1rem + 2.5vw, 3.5rem); }
+.rc-fq-rail { position: sticky; top: 6.25rem; min-width: 0; }
+.rc-fq-rail__title { margin: 0 0 .45rem .55rem; color: var(--rc-navy); font-family: var(--rc-display); font-size: 1.1875rem; font-stretch: 92%; font-weight: 800; line-height: 1.2; }
+.rc-fq-rail__list { display: grid; gap: .15rem; }
+.rc-fq-rail__list a {
+  display: grid; grid-template-columns: 1.9rem minmax(0, 1fr) 1.35rem; align-items: center; gap: .7rem;
+  min-height: 2.6rem; padding: .28rem .75rem .28rem .55rem;
+  border: 1px solid transparent; border-radius: 10px;
+  font-size: .9688rem; font-weight: 700; line-height: 1.25;
+  transition: background-color .18s, border-color .18s, color .18s;
+}
+.rc-fq-rail__list a:hover { border-color: var(--rc-line); background: #fff; color: var(--rc-red-dark); }
+.rc-fq-rail__list a.is-active { border-color: var(--rc-line); background: #fff; color: var(--rc-black); box-shadow: inset 4px 0 0 var(--rc-gold), 0 10px 22px -18px rgba(1, 31, 78, .55); }
+.rc-fq-rail__num { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border: 1.5px solid var(--rc-navy); border-radius: 6px; background: #fff; color: var(--rc-navy); font-family: var(--rc-display); font-size: .9688rem; font-weight: 800; transition: background-color .18s, color .18s; }
+.rc-fq-rail__list a.is-active .rc-fq-rail__num { background: var(--rc-navy); color: var(--rc-gold); }
+.rc-fq-rail__icon { display: grid; place-items: center; color: var(--rc-navy); }
+.rc-fq-rail__icon svg { width: 1.2rem; height: 1.2rem; stroke-width: 1.8; }
+.rc-fq-rail__list a.is-active .rc-fq-rail__icon { color: var(--rc-red-dark); }
+.rc-fq-rail__list li.is-empty a { opacity: .45; }
+.rc-fq-rail__help { display: grid; gap: .8rem; margin-top: 1rem; padding: 1rem 1rem 1.05rem; border-top: 4px solid var(--rc-gold); border-radius: var(--rc-radius); background: var(--rc-navy); color: #fff; font-size: .9688rem; line-height: 1.45; }
+.rc-fq-rail__help strong { display: block; margin-bottom: .2rem; font-family: var(--rc-display); font-size: 1.1875rem; font-stretch: 92%; font-weight: 800; line-height: 1.2; }
+/* The rail scrolls on its own, with room after the call card, so every topic
+   stays reachable on short screens. */
+@media (min-width: 64rem) {
+  .rc-fq-rail { max-height: calc(100vh - 7.25rem); overflow-y: auto; overscroll-behavior: contain; padding: 0 .4rem 1.5rem 0; scrollbar-width: thin; }
+}
+
+/* 3. Topic groups -------------------------------------------------------------- */
+.rc-fq-groups { display: grid; gap: 1.85rem; min-width: 0; }
+.rc-fq-group { scroll-margin-top: 6.25rem; }
+.rc-fq-group[hidden] { display: none; }
+.rc-fq-group__title { display: flex; align-items: center; gap: .8rem; margin-bottom: .85rem; padding-bottom: .7rem; border-bottom: 2px solid var(--rc-navy); font-family: var(--rc-display); font-size: clamp(1.4rem, 1.2rem + .7vw, 1.8rem); font-stretch: 92%; font-weight: 800; line-height: 1.15; letter-spacing: -.01em; }
+.rc-fq-group__title:focus { outline: none; }
+.rc-fq-group__num { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: 8px; background: var(--rc-navy); color: var(--rc-gold); font-size: 1.15rem; letter-spacing: 0; }
+.rc-fq-group__icon { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; margin-left: auto; border-radius: 50%; background: #fff; color: var(--rc-navy); box-shadow: 0 0 0 1px var(--rc-line); }
+.rc-fq-group__icon svg { width: 1.25rem; height: 1.25rem; stroke-width: 1.8; }
+.rc-fq-group .rc-faq__list { gap: .5rem; }
+.rc-fq-group .rc-faq__list summary { padding: .8rem 1rem .8rem 1.15rem; font-size: 1.0469rem; }
+.rc-fq-group .rc-faq__list details p { padding: 0 3.6rem 1rem 1.15rem; font-size: 1rem; line-height: 1.6; }
+.rc-fq-group .rc-faq__list details[hidden] { display: none; }
+.rc-fq-empty { padding: 1.25rem 1.4rem; border: 1px dashed #AEB9CC; border-radius: var(--rc-radius); background: #fff; }
+.rc-fq-empty[hidden] { display: none; }
+.rc-fq-empty a, .rc-fq-empty__clear { color: var(--rc-red-dark); font-weight: 700; transition: color .18s; }
+.rc-fq-empty a:hover, .rc-fq-empty__clear:hover { color: var(--rc-navy); }
+.rc-fq-empty__clear { padding: 0; border: 0; background: none; font: inherit; font-weight: 700; cursor: pointer; }
+
+/* The swipe hint only shows while the rail is a row of chips. */
+.rc-fq-swipe { display: none; }
+
+/* 4. Still have a question? ----------------------------------------------------- */
+.rc-fq-ask__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 1.5rem clamp(2rem, 4vw, 4rem); }
+.rc-fq-ask__actions { margin-top: 1.25rem; }
+.rc-fq-ask__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.rc-fq-ask__list .rc-faq__help { margin-top: 0; height: 100%; }
+.rc-fq-ask__list .rc-faq__help span:not(.rc-badge) { line-height: 1.45; }
+
+/* 5. How a roofing job works: the homepage steps on a light background ---------- */
+.rc-fq-steps .rc-steps__list p { color: var(--rc-black); }
+.rc-fq-steps .rc-steps__list li:not(:last-child)::after { border-top-color: rgba(1, 44, 109, .35); }
+
+/* 6. Responsive ----------------------------------------------------------------- */
+@media (max-width: 63.99rem) {
+  /* The rail becomes a row of numbered topic chips that sticks under the header. */
+  .rc-fq-body { padding-top: 0; }
+  .rc-fq-body__inner { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .rc-fq-rail { top: calc(5.25rem + 1px); z-index: 5; margin-inline: calc(var(--rc-gutter) * -1); padding: .6rem 0; border-bottom: 1px solid var(--rc-line); background: var(--rc-soft); }
+  .rc-fq-rail__title, .rc-fq-rail__help { display: none; }
+  .rc-fq-rail__list { display: flex; gap: .5rem; overflow-x: auto; padding-inline: var(--rc-gutter); scroll-padding-inline: var(--rc-gutter); scrollbar-width: none; }
+  .rc-fq-rail__list::-webkit-scrollbar { display: none; }
+  .rc-fq-rail__list li { flex: none; }
+  .rc-fq-rail__list a { grid-template-columns: auto auto; gap: .5rem; min-height: 2.75rem; padding: .3rem .95rem .3rem .35rem; border-color: var(--rc-line); border-radius: 999px; background: #fff; font-size: .9375rem; white-space: nowrap; }
+  .rc-fq-rail__list a.is-active { border-color: var(--rc-navy); background: var(--rc-navy); color: #fff; box-shadow: none; }
+  .rc-fq-rail__list a.is-active .rc-fq-rail__num { border-color: var(--rc-gold); background: var(--rc-gold); color: var(--rc-navy-deep); }
+  .rc-fq-rail__num { width: 2rem; height: 2rem; border-radius: 999px; }
+  .rc-fq-rail__icon { display: none; }
+  /* Ten chips never fit on a phone or tablet, so say so under the row. */
+  .rc-fq-swipe { display: flex; margin: -.65rem 0 -.2rem; }
+  .rc-fq-group { scroll-margin-top: calc(5.25rem + 5.25rem); }
+  .rc-fq-ask__grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 47.99rem) {
+  .rc-fq-search { margin-top: 1.1rem; }
+  .rc-fq-rail { top: calc(4.5rem + 1px); }
+  .rc-fq-group { scroll-margin-top: calc(4.5rem + 5.25rem); }
+  .rc-fq-groups { gap: 1.5rem; }
+  .rc-fq-group__num, .rc-fq-group__icon { width: 2.2rem; height: 2.2rem; }
+  .rc-fq-group .rc-faq__list summary { padding: .75rem .8rem .75rem .95rem; font-size: 1rem; }
+  .rc-fq-group .rc-faq__list details p { padding: 0 .95rem .95rem; }
+  .rc-fq-ask__list { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rc-fq-rail__list a, .rc-fq-rail__num { transition: none; }
+}

@@ -1,0 +1,163 @@
+/* ==========================================================================
+   Royal Roofing Chicago: blog.html
+   Loads after css/royal-chicago.css and css/royal-chicago-sections.css. Post
+   cards reuse the homepage blog cards (.rc-post); this file adds the topic
+   filter, the featured post (its photo cut at a roof pitch with a gold
+   flashing strip, like the roofline service cards), the 3-column list, the
+   question card, the numbered square-box pager and the topic tiles.
+   Prefix rc-bl-.
+
+     1. Topic filter strip
+     2. Featured post
+     3. Post list, question card, pager
+     4. Topic tiles
+     5. Responsive
+   ========================================================================== */
+
+/* 0. Hero: the roofer photo is mirrored so he stands in the clear right half -------- */
+.rc-bl-hero .rc-hero__bg { transform: scaleX(-1); }
+
+/* 1. Topic filter strip --------------------------------------------------------- */
+.rc-bl-topics { border-bottom: 1px solid var(--rc-line); background: #fff; }
+.rc-bl-topics__inner { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.25rem; padding-block: 1rem; }
+.rc-bl-topics__label { display: inline-flex; align-items: center; gap: .5rem; color: var(--rc-navy); font-size: .9688rem; font-weight: 700; white-space: nowrap; }
+.rc-bl-topics__label svg { flex: none; width: 1.05rem; height: 1.05rem; color: var(--rc-red); }
+.rc-bl-topics__chips { display: flex; flex: 1 1 0; flex-wrap: wrap; gap: .5rem; min-width: 0; }
+.rc-bl-chip {
+  display: inline-flex; align-items: center; gap: .55rem; min-height: 2.75rem; padding: .4rem .5rem .4rem 1rem;
+  border: 1.5px solid var(--rc-line); border-radius: 999px; background: #fff; cursor: pointer;
+  color: var(--rc-black); font-size: .9688rem; font-weight: 700; line-height: 1.2; white-space: nowrap;
+  transition: background-color .18s, border-color .18s, color .18s;
+}
+.rc-bl-chip__n { display: grid; place-items: center; min-width: 1.65rem; height: 1.65rem; padding: 0 .4rem; border-radius: 999px; background: var(--rc-navy-tint); color: var(--rc-navy); font-size: .8438rem; font-weight: 800; transition: background-color .18s, color .18s; }
+.rc-bl-chip:hover { border-color: var(--rc-navy); color: var(--rc-red-dark); }
+.rc-bl-chip[aria-pressed="true"] { border-color: var(--rc-navy); background: var(--rc-navy); color: #fff; }
+.rc-bl-chip[aria-pressed="true"] .rc-bl-chip__n { background: var(--rc-gold); color: var(--rc-navy-deep); }
+.rc-bl-topics__count { font-size: .9688rem; font-weight: 600; white-space: nowrap; }
+.rc-bl-topics__hint { margin: 0; }
+
+/* 2. Featured post -------------------------------------------------------------- */
+.rc-bl-featured { padding-top: clamp(1.5rem, 1.2rem + 1vw, 2.25rem); }
+.rc-bl-featured[hidden] { display: none; }
+.rc-bl-feature { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); overflow: hidden; border: 1px solid var(--rc-line); border-radius: var(--rc-radius); background: #fff; box-shadow: 0 1px 2px rgba(1, 31, 78, .05), 0 24px 44px -34px rgba(1, 31, 78, .6); }
+.rc-bl-feature__top { position: relative; min-width: 0; }
+/* The right edge falls at a roof pitch; the gold showing between the two clip
+   paths is the flashing strip. */
+.rc-bl-feature__media { position: relative; height: 100%; min-height: 22rem; background: var(--rc-gold); clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%); }
+.rc-bl-feature__media img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; clip-path: polygon(0 0, calc(100% - 7px) 0, calc(86% - 7px) 100%, 0 100%); }
+.rc-bl-feature__badge { position: absolute; top: calc(50% - 1.625rem); right: calc(7% - 1.625rem); box-shadow: 0 0 0 5px #fff; }
+.rc-bl-feature__body { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: .75rem; min-width: 0; padding: clamp(1.5rem, 1rem + 1.6vw, 2.5rem) clamp(1.5rem, 1rem + 2vw, 2.75rem) clamp(1.5rem, 1rem + 1.6vw, 2.5rem) clamp(1.75rem, 1rem + 2.4vw, 3rem); }
+.rc-bl-feature__body .rc-eyebrow { margin-bottom: 0; }
+.rc-bl-feature__title { font-family: var(--rc-display); font-size: clamp(1.6rem, 1.2rem + 1.1vw, 2.25rem); font-stretch: 92%; font-weight: 800; line-height: 1.1; letter-spacing: -.012em; text-wrap: balance; }
+.rc-bl-feature__title a { transition: color .18s; }
+.rc-bl-feature__title a:hover { color: var(--rc-red-dark); }
+.rc-bl-feature__text { font-size: 1.0625rem; }
+.rc-bl-feature .rc-btn { margin-top: .35rem; }
+
+/* 3. Post list, question card, pager --------------------------------------------- */
+.rc-bl-list { scroll-margin-top: 5.5rem; }
+.rc-bl-list .rc-title:focus { outline: none; }
+.rc-bl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.rc-bl-grid > [hidden], .rc-bl-grid > .rc-post[hidden] { display: none; }   /* beats the phone rows' display: grid */
+.rc-bl-grid .rc-post { box-shadow: 0 1px 2px rgba(1, 31, 78, .05); }
+.rc-bl-grid .rc-post__img { overflow: hidden; background: var(--rc-navy); }
+
+/* Question card: closes the last page of the list */
+.rc-bl-ask { display: flex; flex-direction: column; align-items: flex-start; gap: .7rem; min-width: 0; padding: 1.6rem 1.5rem 1.5rem; border-top: 4px solid var(--rc-gold); border-radius: var(--rc-radius); background: var(--rc-navy); color: #fff; }
+.rc-bl-ask__title { margin-top: .35rem; font-family: var(--rc-display); font-size: 1.5rem; font-stretch: 92%; font-weight: 800; line-height: 1.15; text-wrap: balance; }
+.rc-bl-ask p { color: rgba(255, 255, 255, .92); font-size: 1rem; line-height: 1.55; }
+.rc-bl-ask__actions { width: 100%; margin-top: auto; padding-top: .6rem; }
+
+/* Pager: twelve posts a page, square number boxes; current page navy. */
+.rc-bl-pager { display: flex; align-items: center; justify-content: center; gap: .4rem; margin-top: 1.75rem; }
+.rc-bl-pager[hidden] { display: none; }
+.rc-bl-pager__list { display: flex; align-items: center; gap: .4rem; }
+.rc-bl-pager__btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+  min-width: 2.75rem; height: 2.75rem; margin: 0; padding: 0 .5rem;
+  border: 2px solid var(--rc-navy); border-radius: var(--rc-radius-sm); background: #fff; cursor: pointer;
+  color: var(--rc-navy); font-family: var(--rc-font); font-size: 1rem; font-weight: 700; line-height: 1;
+  transition: background-color .18s, border-color .18s, color .18s;
+}
+.rc-bl-pager__step { padding: 0 .95rem; }
+.rc-bl-pager__btn svg { width: 1rem; height: 1rem; }
+.rc-bl-pager__step--prev svg { transform: rotate(180deg); }
+.rc-bl-pager__btn:hover:not(:disabled):not([aria-current="page"]) { background: var(--rc-navy-tint); }
+.rc-bl-pager__btn[aria-current="page"] { background: var(--rc-navy); color: #fff; cursor: default; box-shadow: inset 0 -3px 0 var(--rc-gold); }
+.rc-bl-pager__btn:disabled { opacity: .35; cursor: not-allowed; }
+.rc-bl-pager__gap { min-width: 1.25rem; font-weight: 700; text-align: center; }
+
+/* 4. Topic tiles ------------------------------------------------------------------ */
+.rc-bl-cats__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.rc-bl-cat { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: .3rem 1.1rem; padding: 1.35rem 1.4rem 1.25rem; border: 1px solid var(--rc-line); border-top: 4px solid var(--rc-gold); border-radius: var(--rc-radius); background: #fff; }
+.rc-bl-cat .rc-badge { grid-row: span 3; }
+.rc-bl-cat h3 { font-family: var(--rc-display); font-size: 1.35rem; font-stretch: 92%; font-weight: 800; line-height: 1.2; }
+.rc-bl-cat p { font-size: 1rem; line-height: 1.55; }
+.rc-bl-cat .rc-more { margin-top: .45rem; white-space: nowrap; }
+.rc-bl-cat--faq { border-color: var(--rc-navy); border-top-color: var(--rc-gold); background: var(--rc-navy); color: #fff; }
+.rc-bl-cat--faq p { color: rgba(255, 255, 255, .92); }
+.rc-bl-cat--faq .rc-more { color: #fff; }
+.rc-bl-cat--faq .rc-more svg { color: var(--rc-gold); }
+.rc-bl-cat--faq .rc-more:hover { color: var(--rc-gold); }
+
+/* FAQ block: the help box sits on white inside the soft section */
+.rc-bl-faq .rc-faq__help { background: #fff; }
+
+/* 5. Responsive ------------------------------------------------------------------- */
+@media (max-width: 74.99rem) {
+  .rc-bl-cats__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 63.99rem) {
+  .rc-bl-topics__count { flex-basis: 100%; }
+  /* Featured: photo on top, its bottom edge at a roof pitch like the service cards */
+  .rc-bl-feature { grid-template-columns: minmax(0, 1fr); }
+  .rc-bl-feature__media { height: auto; min-height: 0; aspect-ratio: 16 / 8; clip-path: polygon(0 0, 100% 0, 100% 80%, 0 100%); }
+  .rc-bl-feature__media img { clip-path: polygon(0 0, 100% 0, 100% calc(80% - 6px), 0 calc(100% - 6px)); }
+  .rc-bl-feature__badge { top: calc(83% - 1.625rem); right: 1.3rem; }
+  .rc-bl-feature__body { padding: 1rem 1.5rem 1.6rem; }
+  .rc-bl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+}
+@media (max-width: 47.99rem) {
+  /* Topic chips scroll sideways instead of wrapping into rows; the hint says so. */
+  .rc-bl-topics__inner { gap: .55rem; padding-block: .8rem; }
+  .rc-bl-topics__label { flex-basis: 100%; }
+  .rc-bl-topics__chips { flex: none; flex-wrap: nowrap; width: calc(100% + 2 * var(--rc-gutter)); margin-inline: calc(var(--rc-gutter) * -1); padding-inline: var(--rc-gutter); overflow-x: auto; scroll-padding-inline: var(--rc-gutter); scrollbar-width: none; }
+  .rc-bl-topics__chips::-webkit-scrollbar { display: none; }
+  .rc-bl-chip { flex: none; }
+  .rc-bl-topics__hint { display: flex; flex-basis: 100%; margin-top: .1rem; }
+  .rc-bl-topics__count { text-align: center; }
+
+  .rc-bl-feature__media { aspect-ratio: 16 / 10; }
+  .rc-bl-feature__badge { right: 1rem; width: 2.85rem; height: 2.85rem; top: calc(83% - 1.425rem); box-shadow: 0 0 0 4px #fff; }
+  .rc-bl-feature__badge svg { width: 1.3rem; height: 1.3rem; }
+  .rc-bl-feature__body { gap: .6rem; padding: .85rem 1.1rem 1.25rem; }
+  .rc-bl-feature .rc-btn { width: 100%; }
+
+  /* Phones: compact rows (photo left; topic, date, title, Read More), so a page of 12 isn't 12 screens long. */
+  .rc-bl-grid { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .rc-bl-grid .rc-post { display: grid; grid-template-columns: 6.25rem minmax(0, 1fr); }
+  .rc-bl-grid .rc-post__img { position: relative; }
+  .rc-bl-grid .rc-post__img img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; aspect-ratio: auto; }
+  .rc-bl-grid .rc-post__body { padding: .75rem .8rem .8rem; border-top: 0; border-left: 4px solid var(--rc-gold); }
+  .rc-bl-grid .rc-post__meta { gap: .3rem .6rem; }
+  .rc-bl-grid .rc-post__topic { font-size: .875rem; white-space: nowrap; }   /* topic label pill stays one line at 360 */
+  .rc-bl-grid .rc-post__title { margin-top: .4rem; font-size: 1.125rem; line-height: 1.22; }
+  .rc-bl-grid .rc-post__body > p:not(.rc-post__meta) { display: none; }
+  .rc-bl-grid .rc-post .rc-more { padding-top: .45rem; font-size: .9688rem; }
+  .rc-bl-ask { display: none; }
+
+  /* Pager fits at 360: arrows only, slightly smaller boxes. */
+  .rc-bl-pager, .rc-bl-pager__list { gap: .3rem; }
+  .rc-bl-pager__btn { min-width: 2.6rem; height: 2.6rem; }
+  .rc-bl-pager__step { padding: 0 .6rem; }
+  .rc-bl-pager__word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .rc-bl-cats__grid { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+  .rc-bl-cat { padding: 1.1rem 1.1rem 1rem; gap: .25rem .9rem; }
+  .rc-bl-cat .rc-badge { width: 2.85rem; height: 2.85rem; }
+  .rc-bl-cat .rc-badge svg { width: 1.3rem; height: 1.3rem; }
+  .rc-bl-cat h3 { font-size: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rc-bl-chip, .rc-bl-chip__n, .rc-bl-pager__btn { transition: none; }
+}

@@ -1,0 +1,153 @@
+/* =============================================================================
+   Royal Roofing Chicago: flat-roofing.html only
+   Loads after royal-chicago.css and royal-chicago-sections.css. Everything here
+   is prefixed rc-fr- except a few page-scoped tweaks to shared blocks.
+   Sections: 1 hero  2 systems (layer cuts)  3 repair or replace  4 warning signs
+             5 keyword section (sticky intro)  6 small tweaks
+   ============================================================================= */
+
+/* 1. Hero: the homepage hero, with breadcrumbs above the H1 -------------------- */
+.rc-fr-hero .rc-crumbs { margin-bottom: .75rem; }
+
+/* 2. Flat roof systems: three cards, each with a cut through its layers -------- */
+.rc-fr-sys__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.rc-fr-sys__card {
+  display: flex; flex-direction: column; align-items: flex-start; min-width: 0;
+  padding: 1.5rem 1.5rem 1.6rem; border: 1px solid var(--rc-line); border-top: 4px solid var(--rc-navy);
+  border-radius: var(--rc-radius); background: #fff; box-shadow: 0 14px 32px -22px rgba(1, 31, 78, .35);
+  scroll-margin-top: 7rem;
+}
+.rc-fr-sys__card:target { border-color: var(--rc-gold); box-shadow: 0 0 0 3px rgba(255, 192, 46, .45); }
+.rc-fr-sys__top { display: flex; align-items: center; gap: .9rem; }
+.rc-fr-sys__name { font-family: var(--rc-display); font-size: 1.5rem; font-weight: 800; font-stretch: 92%; line-height: 1.1; color: var(--rc-black); }
+.rc-fr-sys__sub { margin-top: .2rem; color: var(--rc-navy); font-size: .9688rem; font-weight: 600; }
+.rc-fr-sys__text { margin-top: 1rem; }
+.rc-fr-sys__card .rc-ticks { margin-top: .85rem; }
+.rc-fr-sys__best {
+  align-self: stretch; margin: 1.1rem 0 1.25rem; padding: .7rem .9rem; border-radius: 10px;
+  background: var(--rc-soft); font-size: 1rem; line-height: 1.4;
+}
+.rc-fr-sys__best b { display: block; color: var(--rc-navy); font-size: .9375rem; }
+.rc-fr-sys__card .rc-btn { margin-top: auto; }
+
+/* The layer cut: one band per layer, top to bottom, label on the right */
+.rc-fr-stack { align-self: stretch; display: grid; gap: 3px; margin-top: 1.2rem; padding: .75rem; border-radius: 12px; background: var(--rc-navy-tint); }
+.rc-fr-stack__l { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); align-items: center; gap: .8rem; color: var(--rc-black); font-size: .9688rem; font-weight: 600; line-height: 1.25; }
+.rc-fr-stack__band { height: 1.4rem; border-radius: 4px; }
+.rc-fr-stack__l--granule .rc-fr-stack__band {
+  height: 1.55rem; background-color: #4b5160;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, .45) 0 1px, transparent 1.6px), radial-gradient(circle, rgba(0, 0, 0, .35) 0 1px, transparent 1.6px);
+  background-size: 6px 6px, 5px 5px; background-position: 0 0, 3px 2px;
+}
+.rc-fr-stack__l--base .rc-fr-stack__band { height: 1rem; background: #23262e; }
+.rc-fr-stack__l--epdm .rc-fr-stack__band { height: 1.15rem; background: #15171c; box-shadow: inset 0 2px 0 rgba(255, 255, 255, .12); }
+.rc-fr-stack__l--tpo .rc-fr-stack__band { height: 1.15rem; border: 1px solid #c9d2df; background: #fbfcfd; box-shadow: inset 0 -2px 0 #e3e8f0; }
+.rc-fr-stack__l--cover .rc-fr-stack__band { height: .9rem; background: #c8b99c; }
+.rc-fr-stack__l--board .rc-fr-stack__band {
+  height: 1.7rem; background-color: #ffd977;
+  background-image: repeating-linear-gradient(90deg, rgba(1, 44, 109, .12) 0 1px, transparent 1px 14px);
+}
+.rc-fr-stack__l--deck .rc-fr-stack__band {
+  height: 1.25rem; background-color: #9a6b3f;
+  background-image: repeating-linear-gradient(90deg, rgba(0, 0, 0, .18) 0 2px, transparent 2px 32px);
+}
+
+/* Coatings note under the cards */
+.rc-fr-coat {
+  display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem; padding: 1rem 1.25rem;
+  border: 1px solid var(--rc-line); border-left: 4px solid var(--rc-gold); border-radius: var(--rc-radius); background: var(--rc-soft);
+}
+.rc-fr-coat p { font-size: 1.0313rem; }
+.rc-fr-coat strong { color: var(--rc-navy); }
+
+/* 3. Repair or replace: two cards with "an inspection decides" in the middle --- */
+.rc-fr-rr__grid { display: grid; grid-template-columns: minmax(0, 1fr) 13rem minmax(0, 1fr); align-items: stretch; gap: 1.25rem; }
+.rc-fr-rr__card {
+  display: flex; flex-direction: column; min-width: 0; padding: 1.5rem 1.6rem;
+  border: 1px solid var(--rc-line); border-radius: var(--rc-radius); background: #fff;
+}
+.rc-fr-rr__card--new { border-top: 4px solid var(--rc-red); }
+.rc-fr-rr__card:not(.rc-fr-rr__card--new) { border-top: 4px solid var(--rc-navy); }
+.rc-fr-rr__label { color: var(--rc-navy); font-size: .9688rem; font-weight: 700; }
+.rc-fr-rr__card--new .rc-fr-rr__label { color: var(--rc-red-dark); }
+.rc-fr-rr__title { margin-top: .25rem; font-family: var(--rc-display); font-size: 1.5rem; font-weight: 800; font-stretch: 92%; line-height: 1.15; }
+.rc-fr-rr__list { margin-top: 1rem; }
+.rc-fr-rr__foot { margin-top: auto; padding-top: 1.1rem; border-top: 1px solid var(--rc-line); font-size: 1rem; font-weight: 600; }
+.rc-fr-rr__list + .rc-fr-rr__foot { margin-top: 1.2rem; }
+.rc-fr-rr__mid { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .8rem; text-align: center; }
+.rc-fr-rr__mid p { font-size: 1rem; line-height: 1.45; }
+.rc-fr-rr__mid strong { display: block; margin-bottom: .2rem; color: var(--rc-black); font-family: var(--rc-display); font-size: 1.2rem; font-stretch: 92%; }
+.rc-fr-rr__mid::before, .rc-fr-rr__mid::after { content: ""; width: 2px; flex: 1; min-height: 1.5rem; background: repeating-linear-gradient(var(--rc-gold) 0 6px, transparent 6px 11px); }
+
+/* 4. Warning signs: photo left (shared .rc-systems frame), signs right --------- */
+.rc-fr-signs .rc-systems__grid { align-items: center; }
+/* The stock photo has city blocks and hills in its top half: zoom onto the roof itself */
+.rc-fr-signs__photo img { object-position: 50% 100%; transform: scale(2.2); transform-origin: 50% 100%; }
+.rc-fr-signs__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-top: 1.4rem; }
+.rc-fr-signs__list li {
+  display: flex; align-items: flex-start; gap: .8rem; padding: .95rem 1rem;
+  border: 1px solid var(--rc-line); border-radius: var(--rc-radius); background: #fff;
+}
+.rc-fr-signs__list strong { display: block; color: var(--rc-black); font-size: 1.0313rem; line-height: 1.3; }
+.rc-fr-signs__list span:not(.rc-fr-signs__icon) { display: block; margin-top: .15rem; font-size: .9844rem; line-height: 1.45; }
+.rc-fr-signs__icon {
+  display: grid; flex: none; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  background: var(--rc-red); color: #fff;
+}
+.rc-fr-signs__icon svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rc-fr-signs__foot { margin-top: 1.4rem; }
+.rc-fr-signs__foot p { margin-bottom: 1rem; }
+
+/* 5. Keyword section: intro sticks on the left at 1024px+ (Sean's exception) --- */
+.rc-fr-seo__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: 2rem clamp(2rem, 5vw, 4.5rem); }
+.rc-fr-seo__intro .rc-lede { margin-top: .9rem; }
+.rc-fr-seo__photo { margin-top: 1.3rem; overflow: hidden; border-radius: var(--rc-radius); border-bottom: 4px solid var(--rc-gold); }
+.rc-fr-seo__photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 45% 40%; }
+.rc-fr-seo__cta { margin-top: 1.3rem; }
+.rc-fr-seo__body { display: grid; gap: 1.1rem; }
+.rc-fr-seo__body article { padding: 1.4rem 1.6rem; border: 1px solid var(--rc-line); border-left: 4px solid var(--rc-navy); border-radius: var(--rc-radius); background: #fff; }
+.rc-fr-seo__body h3 { font-family: var(--rc-display); font-size: 1.375rem; font-weight: 800; font-stretch: 92%; line-height: 1.2; color: var(--rc-black); }
+.rc-fr-seo__body p { margin-top: .6rem; }
+.rc-fr-seo__body p a { color: var(--rc-navy); font-weight: 600; transition: color .18s; }
+.rc-fr-seo__body p a:hover { color: var(--rc-red-dark); }
+
+@media (min-width: 64rem) {
+  .rc-fr-seo__intro { position: sticky; top: 7rem; }
+}
+/* Short laptop screens: drop the photo so the sticky intro still fits */
+@media (min-width: 64rem) and (max-height: 50rem) {
+  .rc-fr-seo__photo { display: none; }
+}
+
+/* 6. Small tweaks to shared blocks on this page --------------------------------- */
+.rc-fr-reviews .rc-gcard { background: #fff; }
+.rc-fr-faq .rc-faq__help, .rc-fr-faq .rc-faq__list details[open] { background: #fff; }
+.rc-nw { white-space: nowrap; }
+
+/* Responsive ------------------------------------------------------------------- */
+@media (max-width: 79.99rem) {
+  .rc-fr-rr__grid { grid-template-columns: minmax(0, 1fr) 10.5rem minmax(0, 1fr); }
+}
+@media (max-width: 63.99rem) {
+  .rc-fr-sys__grid { grid-template-columns: minmax(0, 1fr); max-width: 40rem; }
+  .rc-fr-rr__grid { grid-template-columns: minmax(0, 1fr); }
+  .rc-fr-rr__mid { flex-direction: row; justify-content: flex-start; text-align: left; padding: 0 .25rem; }
+  .rc-fr-rr__mid::before, .rc-fr-rr__mid::after { display: none; }
+  .rc-fr-seo__grid { grid-template-columns: minmax(0, 1fr); }
+  .rc-fr-seo__photo { display: none; }
+}
+@media (max-width: 40rem) {
+  .rc-fr-sys__card { padding: 1.25rem 1.15rem 1.3rem; }
+  .rc-fr-stack { padding: .6rem; }
+  .rc-fr-stack__l { grid-template-columns: 4rem minmax(0, 1fr); gap: .65rem; font-size: .9375rem; }
+  .rc-fr-rr__card { padding: 1.25rem 1.15rem; }
+  .rc-fr-signs__list { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+  .rc-fr-signs__list li { padding: .85rem .9rem; }
+  /* Phones: the caption moves under the photo so it doesn't cover the roof */
+  .rc-fr-signs__photo { aspect-ratio: auto; background: var(--rc-soft); }
+  .rc-fr-signs__photo img { position: relative; inset: auto; height: auto; aspect-ratio: 4 / 3; }
+  .rc-fr-signs__photo figcaption { position: relative; inset: auto; z-index: 1; border-radius: 0; background: var(--rc-soft); font-size: .9688rem; }
+  .rc-fr-seo__body article { padding: 1.15rem 1.1rem; }
+  .rc-fr-seo__body h3 { font-size: 1.25rem; }
+  .rc-fr-coat { align-items: flex-start; padding: .9rem 1rem; }
+}
